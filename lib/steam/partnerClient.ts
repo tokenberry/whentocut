@@ -4,12 +4,13 @@ import {
   partnerGet,
   toPacificDate,
   toGmtDate,
+  normalizeSlashDate,
   parseMoneyToCents,
   mapWithConcurrency,
 } from "./partnerApiClient";
 
 /** How many partner calls to run at once when fetching trailing windows. */
-const FETCH_CONCURRENCY = 6;
+export const FETCH_CONCURRENCY = 6;
 
 /**
  * Steamworks PARTNER Web API — the owner's PRIVATE data (sales, revenue, wishlists).
@@ -56,6 +57,15 @@ interface ChangedDatesResponse {
   response?: { dates?: string[]; result_highwatermark?: string };
 }
 
+function getChangedDates(key: string): Promise<ChangedDatesResponse> {
+  return partnerGet("IPartnerFinancialsService/GetChangedDatesForPartner/v001", key, { highwatermark: 0 });
+}
+
+/** Every Pacific-time date (YYYY-MM-DD) with sales or activations on the whole account. */
+export async function fetchSalesDates(key: string): Promise<Set<string>> {
+  return new Set(((await getChangedDates(key)).response?.dates ?? []).map(normalizeSlashDate));
+}
+
 /**
  * Whether a key can read financial data, tested with the same API the stats use. Throws
  * PartnerAuthError when Steam rejects the key. Returns false when Steam accepts it but sends
@@ -63,18 +73,22 @@ interface ChangedDatesResponse {
  * account with no sales gets too.
  */
 export async function canReadFinancials(key: string): Promise<boolean> {
-  const json = await partnerGet<ChangedDatesResponse>(
-    "IPartnerFinancialsService/GetChangedDatesForPartner/v001",
-    key,
-    { highwatermark: 0 },
-  );
-  const r = json.response;
+  const r = (await getChangedDates(key)).response;
   return Boolean(r?.dates?.length || Number(r?.result_highwatermark ?? 0) > 0);
 }
 
-interface DetailedSalesLine {
+export interface DetailedSalesLine {
   date: string;
   line_item_type?: string;
+  /** "Steam" for a store purchase, "Retail" for an activated key. */
+  package_sale_type?: string;
+  /** Set when the package was sold as part of a bundle. */
+  bundleid?: number;
+  /** Local-currency cents. */
+  base_price?: number | string;
+  sale_price?: number | string;
+  combined_discount_id?: number;
+  total_discount_percentage?: number;
   /** App the package belongs to. 0 means the developer never had one set. */
   primary_appid?: number;
   /** Only filled for in-game purchases. */
@@ -87,7 +101,11 @@ interface DetailedSalesLine {
 }
 
 interface DetailedSalesResponse {
-  response?: { results?: DetailedSalesLine[]; max_id?: string };
+  response?: {
+    results?: DetailedSalesLine[];
+    combined_discount_info?: { combined_discount_id?: number; total_discount_percentage?: number }[];
+    max_id?: string;
+  };
 }
 
 /** All sales line items for one Pacific-time date, following `max_id` pagination. */
@@ -105,7 +123,14 @@ export async function fetchDetailedSales(
       { date, highwatermark_id: highwatermark },
     );
     const results = json.response?.results ?? [];
-    out.push(...results);
+    const discounts = new Map(
+      (json.response?.combined_discount_info ?? []).map((d) => [d.combined_discount_id, d.total_discount_percentage]),
+    );
+    for (const line of results) {
+      // Steam gives the percentage on the line or only in this lookup; accept either.
+      if (line.combined_discount_id) line.total_discount_percentage ??= discounts.get(line.combined_discount_id);
+      out.push(line);
+    }
     const maxId = Number(json.response?.max_id ?? 0);
     if (!results.length || !maxId || maxId <= highwatermark) break;
     highwatermark = maxId;
@@ -133,6 +158,8 @@ export interface WishlistDay {
   adds: number;
   deletes: number;
   purchases: number;
+  /** First date Steam has wishlist data for this app. */
+  firstDate: string | null;
 }
 
 /** Wishlist deltas for one app on one GMT date. */
@@ -153,6 +180,7 @@ export async function fetchWishlistReport(
     adds: s.wishlist_adds ?? 0,
     deletes: s.wishlist_deletes ?? 0,
     purchases: s.wishlist_purchases ?? 0,
+    firstDate: json.response?.app_min_date ? normalizeSlashDate(json.response.app_min_date) : null,
   };
 }
 
@@ -167,7 +195,7 @@ function lastNDates(now: Date, n: number, fmt: (d: Date) => string): string[] {
   return dates;
 }
 
-function unitsOf(line: DetailedSalesLine): number {
+export function unitsOf(line: DetailedSalesLine): number {
   const n = Number(line.net_units_sold ?? line.gross_units_sold ?? 0);
   return Number.isFinite(n) ? n : 0;
 }
@@ -177,8 +205,15 @@ function appOf(line: DetailedSalesLine): number | null {
   return line.primary_appid || line.appid || null;
 }
 
+/** Whether a line is this app's sale; "unknown" when Steam names no app and no package matches. */
+export function matchesApp(line: DetailedSalesLine, appid: number, packageIds: number[]): boolean | "unknown" {
+  const owner = appOf(line);
+  if (owner !== null) return owner === appid;
+  return packageIds.includes(line.packageid ?? 0) || "unknown";
+}
+
 /** One-way fingerprint, so private data is cached per key without storing the key itself. */
-function keyFingerprint(key: string): string {
+export function keyFingerprint(key: string): string {
   return createHash("sha256").update(key).digest("hex");
 }
 
@@ -211,13 +246,12 @@ export async function fetchPartnerStats(
     let matched = false;
     let hasUnmatchedSales = false;
     for (const line of salesByDate.flat()) {
-      const owner = appOf(line);
-      const byPackage = owner === null && packageIds.includes(line.packageid ?? 0);
-      if (owner === appid || byPackage) {
+      const match = matchesApp(line, appid, packageIds);
+      if (match === true) {
         matched = true;
         revenueCents += parseMoneyToCents(line.net_sales_usd);
         units += unitsOf(line);
-      } else if (owner === null && parseMoneyToCents(line.net_sales_usd) !== 0) {
+      } else if (match === "unknown" && parseMoneyToCents(line.net_sales_usd) !== 0) {
         hasUnmatchedSales = true;
       }
     }

@@ -230,6 +230,19 @@ export default async function Dashboard({
         </section>
       )}
 
+      {!noAdvice && (
+        <section className="panel">
+          <h2>How did your past sales do?</h2>
+          <p className="muted">
+            If this is your game, add your Steam files to see each sale&apos;s wishlist conversion, wishlists gained or
+            lost, and revenue per day.
+          </p>
+          <Link href={`/dashboard/${core.appid}/sales`} className="btn" prefetch={false} rel="nofollow">
+            Open the report card
+          </Link>
+        </section>
+      )}
+
       {/* Rivals */}
       <section className="panel">
         <h2>Closest rivals</h2>

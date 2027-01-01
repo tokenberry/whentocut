@@ -95,6 +95,10 @@ export default function Home() {
             never been discounted, with two thirds of its rivals on sale.
           </p>
           <p>Connect a Steamworks key to also see your own last 30 days of sales and wishlists next to the advice.</p>
+          <p>
+            If it&apos;s your game, the report card on its page shows what each past sale did to your wishlists and
+            revenue, from files you download from Steam.
+          </p>
         </div>
         <RecommendationCard rec={example} basePriceCents={1999} currency="USD" heading="h3" />
       </section>

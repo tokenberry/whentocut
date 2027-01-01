@@ -607,3 +607,75 @@ th {
     grid-column: 1 / -1;
   }
 }
+
+/* Past sales report card */
+.report th,
+.report td {
+  vertical-align: top;
+  padding-right: 20px;
+}
+.report tbody th {
+  color: var(--text);
+  width: 27%;
+}
+.report strong {
+  font-size: 19px;
+}
+.report small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+.steps {
+  margin: 0 0 20px;
+  padding-left: 22px;
+}
+.steps li {
+  margin: 8px 0;
+  max-width: 66ch;
+}
+.file:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.from-key {
+  margin-top: 24px;
+}
+.clear {
+  margin-top: 20px;
+}
+@media (max-width: 720px) {
+  .report thead {
+    display: none;
+  }
+  .report tbody,
+  .report tr,
+  .report tbody th,
+  .report td {
+    display: block;
+    width: auto;
+  }
+  .report tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .report tbody th,
+  .report td {
+    border: 0;
+    padding: 6px 0;
+  }
+  .report td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 15px;
+  }
+}
