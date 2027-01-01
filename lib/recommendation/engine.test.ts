@@ -170,7 +170,6 @@ describe("recommend — value-erosion guardrail", () => {
       SALES,
     );
     expect(rec.reasons.join(" ")).toMatch(/value-erosion|guardrail/i);
-    expect(rec.confidence).toBeLessThan(0.85);
   });
 });
 

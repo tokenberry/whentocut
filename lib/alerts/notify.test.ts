@@ -8,7 +8,6 @@ function rec(over: Partial<Recommendation>): Recommendation {
     suggestedDiscountPct: null,
     window: null,
     actByDate: null,
-    confidence: 0.5,
     reasons: [],
     ...over,
   };

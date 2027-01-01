@@ -48,7 +48,6 @@ export function recommend(
       suggestedDiscountPct: null,
       window: null,
       actByDate: null,
-      confidence: 0.9,
       reasons: [
         `Game is already discounted ${input.currentDiscountPct}% — let the current sale run its course.`,
       ],
@@ -97,7 +96,6 @@ export function recommend(
       suggestedDiscountPct: null,
       window: null,
       actByDate: null,
-      confidence: 0.8,
       reasons,
     };
   }
@@ -123,7 +121,6 @@ export function recommend(
       suggestedDiscountPct: depth,
       window: { label: live.name, start: live.start, end: live.end },
       actByDate: toISODate(now),
-      confidence: 0.85,
       reasons,
     };
     return applyErosionGuard(rec, erosion);
@@ -140,7 +137,6 @@ export function recommend(
       suggestedDiscountPct: depth,
       window: { label: next.name, start: next.start, end: next.end },
       actByDate: toISODate(addDays(new Date(`${next.start}T00:00:00Z`), -VALVE_REVIEW_LEAD_DAYS)),
-      confidence: 0.85,
       reasons,
     };
     return applyErosionGuard(rec, erosion);
@@ -162,7 +158,6 @@ export function recommend(
       suggestedDiscountPct: depth,
       window: { label: next.name, start: next.start, end: next.end },
       actByDate: toISODate(addDays(new Date(`${next.start}T00:00:00Z`), -VALVE_REVIEW_LEAD_DAYS)),
-      confidence: 0.7,
       reasons,
     };
     return applyErosionGuard(rec, erosion);
@@ -181,7 +176,6 @@ export function recommend(
     suggestedDiscountPct: null,
     window: null,
     actByDate: null,
-    confidence: 0.65,
     reasons,
   };
 }
@@ -192,7 +186,6 @@ function blocked(reasons: string[], now: Date, remainingDays: number): Recommend
     suggestedDiscountPct: null,
     window: null,
     actByDate: toISODate(addDays(now, remainingDays)),
-    confidence: 0.95,
     reasons,
   };
 }
@@ -240,7 +233,6 @@ function applyErosionGuard(rec: Recommendation, erosion: boolean): Recommendatio
   if (!erosion) return rec;
   return {
     ...rec,
-    confidence: Math.max(0.4, rec.confidence - 0.25),
     reasons: [
       ...rec.reasons,
       "⚠️ Value-erosion guardrail: you've discounted frequently relative to the game's age (>4×/yr). Consider a shallower cut or skipping this window to avoid training buyers to wait.",

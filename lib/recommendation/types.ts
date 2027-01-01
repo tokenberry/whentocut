@@ -41,8 +41,6 @@ export interface Recommendation {
   window: { label: string; start: string; end: string } | null;
   /** Date by which the owner should act in Steamworks (accounts for Valve review lead time). */
   actByDate: string | null;
-  /** 0..1 confidence in the recommendation. */
-  confidence: number;
   /** Ordered, human-readable explanations for the recommendation. */
   reasons: string[];
 }

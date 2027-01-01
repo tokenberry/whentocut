@@ -38,8 +38,7 @@ export default function RecommendationCard({
           ) : null}
         </div>
       )}
-      {/* A game already on sale gets a status, not advice, so there is nothing to rate. */}
-      {currentDiscountPct === 0 && (
+      {(rec.window || rec.actByDate) && (
         <dl className="rec-facts">
           {rec.window && (
             <div>
@@ -53,10 +52,6 @@ export default function RecommendationCard({
               <dd>{formatDate(rec.actByDate)}</dd>
             </div>
           )}
-          <div>
-            <dt>Confidence</dt>
-            <dd>{Math.round(rec.confidence * 100)}%</dd>
-          </div>
         </dl>
       )}
       <ul className="reasons">
