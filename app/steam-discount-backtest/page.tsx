@@ -29,9 +29,13 @@ export default function Backtest() {
     <article className="container prose">
       <h1>How deep should a Steam discount go? What {results.games} indie games show</h1>
       <p className="lede">
-        Days at under 55% off brought in more estimated revenue than days at over 70% off. We also tested our own advice
-        on the same games. It roughly broke even: {change(estimate.history.median_revenue_change)} for the typical game,
-        and below zero under less favorable assumptions.
+        Days at under 55% off brought in more estimated revenue than days at over 70% off. That is a pattern, not proof
+        that deep cuts cost money: the games cutting deepest were also the oldest. We tested our own advice on the same
+        games too, and it roughly broke even.
+      </p>
+      <p className="muted">
+        Updated Jan 1, 2027: after readers on Reddit pointed out gaps, we added their caveats and withdrew our advice to
+        question any cut past 70%. The numbers haven&apos;t changed.
       </p>
 
       <h2>What we compared</h2>
@@ -49,7 +53,7 @@ export default function Backtest() {
         three months and was getting 10 or more reviews a month. That left {results.games}.
       </p>
 
-      <h2>Where deep cuts stop paying</h2>
+      <h2>Estimated revenue by discount depth</h2>
       <p>
         This is the estimated revenue on a discounted day, where 100 is the same game on a normal full-price day. The line
         through each dot is the 95% range.
@@ -75,12 +79,12 @@ export default function Backtest() {
         <p className="muted">The vertical line marks 100, a normal full-price day.</p>
       </div>
       <p>
-        Discounts under 55% brought in more than a full-price day. Past 70%, the extra copies no longer clearly made up
-        for the lower price: the estimate is below 100, though its range reaches just above it. The ranges for the two
-        shallower groups overlap, so this doesn&apos;t show that 20% beats 50%.
+        The estimates fall as discounts get deeper, and the ranges for the two shallower groups sit clear of the one for
+        cuts over 70%. The two shallower groups overlap with each other, so this doesn&apos;t show that 20% beats 50%.
       </p>
       <p>
-        All of this assumes discount buyers leave reviews as often as other buyers. <a href="#trust">More on that below.</a>
+        This is what happened at each depth, not what the depth caused. It also assumes discount buyers leave reviews as
+        often as other buyers, and they probably don&apos;t. <a href="#trust">Both matter a lot.</a>
       </p>
 
       <h2>What developers did, and what we would have said</h2>
@@ -157,7 +161,8 @@ export default function Backtest() {
       <p>
         Most other games would have done about the same or slightly worse, mainly because WhenToCut skips discounts between seasonal sales. In
         our estimate, those extra discounts were worth running. The other {results.games - GROUPS.reduce((n, g) => n + g.games, 0)} games
-        never joined a seasonal sale.
+        never joined a seasonal sale. The gain for the 70% group depends on the depth pattern above, so the same doubts
+        apply to it.
       </p>
 
       <h2>The ten most-reviewed games in the test</h2>
@@ -191,9 +196,22 @@ export default function Backtest() {
       </p>
 
       <h2 id="trust">How far to trust this</h2>
+      <h3>Developers choose their discounts</h3>
       <p>
-        Steam doesn&apos;t publish sales, so we used new reviews per month as a stand-in for copies sold. That is the
-        weakest part of the test. If people who buy on sale review less often than people who pay full price, we
+        Discounts weren&apos;t handed out at random. Half of the games that usually cut 70% or more came out before the end
+        of 2014. For games that usually stayed under 50%, that midpoint was September 2017. An older game has already sold
+        to most people who want it, so a deep cut may look weak because of the game&apos;s age, not the discount.
+      </p>
+      <p>
+        We compared each game with its own full-price days, which takes out how popular it is overall. It doesn&apos;t take
+        out older games responding less to any sale. We also counted a first deep discount and a fifth one the same, though
+        the first has more waiting buyers.
+      </p>
+
+      <h3>Reviews are not sales</h3>
+      <p>
+        Steam doesn&apos;t publish sales, so we used new reviews per month as a stand-in for copies sold. We
+        never checked that against real sales. If people who buy on sale review less often than people who pay full price, we
         undercount sales during discounts, and the result turns against us:
       </p>
       <table>
@@ -229,14 +247,31 @@ export default function Backtest() {
         </tbody>
       </table>
       <p>
-        There is reason to take the lower rows seriously. One developer{" "}
+        The lower rows are probably closer to the truth. Gamalytic, which estimates Steam sales, found that{" "}
+        <a href="https://gamalytic.com/blog/a-deep-dive-into-the-steam-review-ratio">
+          people who buy on sale are less likely to leave a review
+        </a>
+        . One developer{" "}
         <a href="https://gamedeveloper.com/business/how-much-should-i-discount-my-game-">reported about five times normal sales</a>{" "}
-        at 20% to 25% off. Our review-based estimate for a 20% cut is only about {results.curve["20"].seasonal_units.toFixed(1)}{" "}
-        times.
+        at 20% to 25% off, while our review-based estimate for a 20% cut is only about{" "}
+        {results.curve["20"].seasonal_units.toFixed(1)} times.
       </p>
+      <p>
+        This changes the depth chart too. If discount buyers review half as often, every estimate in it doubles, and even
+        cuts over 70% come out well above a full-price day. If people who buy at the deepest discounts review least of all,
+        the gap between shallow and deep cuts shrinks or disappears.
+      </p>
+
+      <h3>Other limits</h3>
       <ul>
         <li>The price data covers the 2,000 most-played Steam apps of December 2017, so small games are missing.</li>
-        <li>It is from 2019 and 2020. Lunar New Year stands in for today&apos;s Spring Sale.</li>
+        <li>
+          It is from 2019 and 2020, which includes the first Covid lockdowns. Lunar New Year stands in for today&apos;s
+          Spring Sale.
+        </li>
+        <li>The 15 months include two Summer Sales but only one Winter Sale.</li>
+        <li>Reviews can arrive weeks after a purchase. We counted them in the month they were posted.</li>
+        <li>A game that is suddenly trending can get reviews at a different rate than usual.</li>
         <li>We didn&apos;t model players who wait for the next sale, or the value of wishlist emails and chart placement.</li>
       </ul>
 
@@ -250,9 +285,9 @@ export default function Backtest() {
 
       <h2>What to take from it</h2>
       <ul>
-        <li>Join the seasonal sales. Most popular indie games already do.</li>
-        <li>Question any cut past 70%. That is where the estimate fell below a full-price day.</li>
-        <li>Don&apos;t write off discounts between seasonal sales.</li>
+        <li>Don&apos;t read this as a rule against deep discounts. The pattern is real in this data, but the cause isn&apos;t settled.</li>
+        <li>Check your own past sales before copying a depth from other games. Your sales data beats our estimate.</li>
+        <li>Don&apos;t write off discounts between seasonal sales. We found no sign that they hurt.</li>
       </ul>
       <p>
         <Link href="/">Check your game</Link>, or read <Link href="/steam-discount-rules">how Steam&apos;s discount rules work</Link>.
