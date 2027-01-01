@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
-  listPartnerApps,
+  canReadFinancials,
   fetchDetailedSales,
   fetchPartnerStats,
 } from "./partnerClient";
@@ -56,20 +56,25 @@ describe("helpers", () => {
   });
 });
 
-describe("listPartnerApps", () => {
-  it("returns appids and tolerates both response shapes", async () => {
-    vi.stubGlobal(
-      "fetch",
-      mockFetch(() => ({ applist: { apps: [{ appid: 1, name: "A" }, { appid: 2 }] } })),
+describe("canReadFinancials", () => {
+  it("checks the financial API the stats use, not one that needs another key type", async () => {
+    const fetchMock = mockFetch((url) =>
+      url.pathname.includes("IPartnerFinancialsService/GetChangedDatesForPartner")
+        ? { response: { dates: ["2026/04/03"], result_highwatermark: "12" } }
+        : { __status: 403 },
     );
-    const apps = await listPartnerApps(KEY);
-    expect(apps.map((a) => a.appid)).toEqual([1, 2]);
-    expect(apps[1].name).toBeNull();
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await canReadFinancials(KEY)).toBe(true);
+  });
+
+  it("is false when Steam accepts the key but returns nothing", async () => {
+    vi.stubGlobal("fetch", mockFetch(() => ({ response: {} })));
+    expect(await canReadFinancials(KEY)).toBe(false);
   });
 
   it("throws PartnerAuthError on 403", async () => {
     vi.stubGlobal("fetch", mockFetch(() => ({ __status: 403 })));
-    await expect(listPartnerApps(KEY)).rejects.toBeInstanceOf(PartnerAuthError);
+    await expect(canReadFinancials(KEY)).rejects.toBeInstanceOf(PartnerAuthError);
   });
 });
 
@@ -144,5 +149,66 @@ describe("fetchPartnerStats aggregation", () => {
     expect(stats!.connected).toBe(true);
     // Never includes the key in any cached/returned field.
     expect(JSON.stringify(stats)).not.toContain(KEY);
+  });
+});
+
+/** Partner API where each key only sees its own rows; wishlist reports exist for `owned` apps. */
+function stubPartner(rowsByKey: Record<string, object[]>, owned: number[]) {
+  vi.stubGlobal(
+    "fetch",
+    mockFetch((url) => {
+      const rows = rowsByKey[url.searchParams.get("key")!] ?? [];
+      if (url.pathname.includes("GetDetailedSales")) return { response: { results: rows, max_id: "0" } };
+      const mine = rows.length > 0 && owned.includes(Number(url.searchParams.get("appid")));
+      return { response: mine ? { wishlist_summary: { wishlist_adds: 1 } } : {} };
+    }),
+  );
+}
+
+describe("fetchPartnerStats privacy", () => {
+  const OTHER = "OTHERKEY_0123456789ABCDE";
+  const rows = { [KEY]: [{ primary_appid: 10, net_sales_usd: "10.00", net_units_sold: 1 }] };
+
+  it("never serves one key's stats to another key", async () => {
+    stubPartner(rows, [10]);
+    expect((await fetchPartnerStats(10, { webApiKey: KEY }))!.revenueTrailing30dCents).toBe(30_000);
+    expect(await fetchPartnerStats(10, { webApiKey: OTHER })).toBeNull();
+  });
+
+  it("keeps simultaneous requests from different keys apart", async () => {
+    stubPartner(rows, [10]);
+    const [mine, theirs] = await Promise.all([
+      fetchPartnerStats(10, { webApiKey: KEY }),
+      fetchPartnerStats(10, { webApiKey: OTHER }),
+    ]);
+    expect(mine!.revenueTrailing30dCents).toBe(30_000);
+    expect(theirs).toBeNull();
+  });
+});
+
+describe("fetchPartnerStats sales matching", () => {
+  const stats = async (row: object, packageIds: number[] = []) => {
+    stubPartner({ [KEY]: [{ net_sales_usd: "10.00", net_units_sold: 1, ...row }] }, [10]);
+    return (await fetchPartnerStats(10, { webApiKey: KEY }, undefined, packageIds))!;
+  };
+
+  it("uses the store package when Steam names no primary app", async () => {
+    const s = await stats({ primary_appid: 0, packageid: 77 }, [77]);
+    expect(s.revenueTrailing30dCents).toBe(30_000);
+    expect(s.hasUnmatchedSales).toBe(false);
+  });
+
+  it("counts in-game purchases by appid", async () => {
+    expect((await stats({ primary_appid: 0, appid: 10 })).revenueTrailing30dCents).toBe(30_000);
+  });
+
+  it("does not claim a package Steam assigns to another app", async () => {
+    expect((await stats({ primary_appid: 99, packageid: 77 }, [77])).revenueTrailing30dCents).toBe(0);
+  });
+
+  it("reports unknown revenue, not $0, when sales cannot be matched", async () => {
+    const s = await stats({ primary_appid: 0, packageid: 88 }, [77]);
+    expect(s.revenueTrailing30dCents).toBeNull();
+    expect(s.hasUnmatchedSales).toBe(true);
   });
 });

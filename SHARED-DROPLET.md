@@ -58,8 +58,8 @@ Once it's running, add three repo secrets so pushes redeploy automatically — s
 so deploys stay scoped to WhenToCut.
 
 ## Optional: your Steam data
-Add a Steamworks publisher/financial key (with the **Sales Data** permission) to `.env`
-as `STEAMWORKS_PARTNER_KEY=...`, then `pm2 reload whentocut --update-env`. The dashboard
+Sign in and connect a Steamworks financial key under **Account → Steamworks data** (never in
+`.env`, which would show it to every visitor). Your dashboard
 will then show your trailing-30-day revenue, units, and wishlist adds. Not required to run.
 
 ## Optional: a database (later)

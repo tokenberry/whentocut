@@ -94,7 +94,7 @@ export default function Home() {
             One clear call with the reasons behind it. This example is a $19.99 game released 400 days ago that has
             never been discounted, with two thirds of its rivals on sale.
           </p>
-          <p>Connect a Steamworks key and the advice also uses your own sales and wishlist numbers.</p>
+          <p>Connect a Steamworks key to also see your own last 30 days of sales and wishlists next to the advice.</p>
         </div>
         <RecommendationCard rec={example} basePriceCents={1999} currency="USD" heading="h3" />
       </section>

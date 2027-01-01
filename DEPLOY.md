@@ -23,7 +23,7 @@ GRANT ALL PRIVILEGES ON DATABASE whentocut TO whentocut;
 ```
 ```bash
 cd /opt/whentocut
-nano .env   # DATABASE_URL, STEAMWORKS_PARTNER_KEY, CRON_SECRET, ENCRYPTION_KEY, Resend, DO Spaces
+nano .env   # DATABASE_URL, CRON_SECRET, ENCRYPTION_KEY, Resend, DO Spaces
 ./scripts/deploy.sh main   # first manual deploy: install + migrate + build + pm2 start
 ```
 

@@ -6,14 +6,12 @@ import { useRouter } from "next/navigation";
 export default function ConnectSteamForm({ connected }: { connected: boolean }) {
   const [key, setKey] = useState("");
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const router = useRouter();
 
   async function connect() {
     setBusy(true);
     setErr(null);
-    setMsg(null);
     try {
       const res = await fetch("/api/connect", {
         method: "POST",
@@ -22,7 +20,6 @@ export default function ConnectSteamForm({ connected }: { connected: boolean }) 
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Failed");
-      setMsg(`Connected — key can access ${data.appCount} app(s).`);
       setKey("");
       router.refresh();
     } catch (e) {
@@ -35,7 +32,6 @@ export default function ConnectSteamForm({ connected }: { connected: boolean }) 
   async function disconnect() {
     setBusy(true);
     setErr(null);
-    setMsg(null);
     try {
       await fetch("/api/connect", { method: "DELETE" });
       router.refresh();
@@ -58,9 +54,10 @@ export default function ConnectSteamForm({ connected }: { connected: boolean }) 
   return (
     <div>
       <p className="muted">
-        Paste a Steamworks publisher/financial Web API key (needs the “Sales Data”
-        permission) to unlock your private revenue &amp; wishlist data. Stored encrypted;
-        never shown again.
+        Connect a Steamworks financial key to see your own sales and wishlists on your games&apos;
+        dashboards. In Steamworks, an admin opens Users &amp; Permissions, then Manage Groups, and
+        creates a Financial API Group. The key is on that group&apos;s page. It can read sales for every
+        game on your partner account. It is stored encrypted and only used for your account.
       </p>
       <div className="row">
         <input
@@ -75,7 +72,6 @@ export default function ConnectSteamForm({ connected }: { connected: boolean }) 
           {busy ? "Validating…" : "Connect"}
         </button>
       </div>
-      {msg && <p className="sale-yes">{msg}</p>}
       {err && <p className="error">{err}</p>}
     </div>
   );

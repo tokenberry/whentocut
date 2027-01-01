@@ -199,7 +199,7 @@ export default async function Dashboard({
         </div>
       </section>
 
-      {/* Private partner data (only when a Steamworks key is configured) */}
+      {/* Private partner data (only for the signed-in user's own connected key) */}
       {partner?.connected && (
         <section className="panel">
           <h2>Your Steamworks data <span className="badge schedule_for_sale">connected</span></h2>
@@ -221,6 +221,12 @@ export default async function Dashboard({
               value={partner.wishlistAdds30d !== null ? partner.wishlistAdds30d.toLocaleString() : "—"}
             />
           </div>
+          {partner.hasUnmatchedSales && (
+            <p className="muted">
+              Some sales on your account aren&apos;t linked to any game in Steam&apos;s data, so they
+              aren&apos;t counted here. Steam support can set the primary app for those packages.
+            </p>
+          )}
         </section>
       )}
 

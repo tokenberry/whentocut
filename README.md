@@ -18,13 +18,11 @@ reasons spelled out.
    release date), [SteamSpy](https://steamspy.com/api.php) (owners, reviews, tags),
    Steam Web API `GetNumberOfCurrentPlayers` (live players). Rivals are discovered by
    the game's top tag.
-2. **Optional private data**: set a Steamworks **partner** Web API key
-   (`STEAMWORKS_PARTNER_KEY`, or a financial key) and the dashboard enriches
-   recommendations with your trailing-30-day **net revenue, units, and wishlist adds**
-   from `partner.steam-api.com` (`IPartnerFinancialsService`). The key needs the
-   "Sales Data" permission, is used **server-side only**, and is never logged or sent to
-   the browser. `POST /api/connect { webApiKey }` validates a key and lists the appids it
-   can access. Without a key, the app runs on public data alone.
+2. **Optional private data**: connect a Steamworks **financial** Web API key on
+   `/account` and your dashboard also shows your trailing-30-day **net revenue, units, and wishlist adds**
+   from `partner.steam-api.com` (`IPartnerFinancialsService`). The key
+   comes from a Financial API Group, is visible to no other user, is used **server-side only**, and is never logged or sent to
+   the browser. `POST /api/connect { webApiKey }` validates and stores a key. Without a key, the app runs on public data alone.
 3. **Recommendation engine** (`lib/recommendation/engine.ts`): a pure, unit-tested
    function that enforces Steam's hard rules first, then applies best practice — ease in,
    deepen depth over time, align to seasonal sales — with a value-erosion guardrail.
