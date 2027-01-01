@@ -199,7 +199,7 @@ function blocked(reasons: string[], now: Date, remainingDays: number): Recommend
 
 function depthReason(priorCount: number | null, depth: number): string {
   if (priorCount === null) {
-    return `Suggested depth: ${depth}%. We couldn't check past discounts, so this is the depth for a first one. Go deeper if you've discounted before.`;
+    return `Suggested depth: ${depth}%. This is the depth for a first discount, because Steam doesn't publish past ones. If you've discounted before, go deeper.`;
   }
   if (priorCount === 0) {
     return `Suggested depth: ${depth}% — start shallow on the first discount and deepen over future sales.`;

@@ -40,7 +40,7 @@ Resend (email). Pure heuristic engine in `lib/recommendation`; Steam data in `li
 - **Set:** `PORT=3005`, `DATABASE_URL`, `AUTH_SECRET`, `AUTH_URL`, `AUTH_TRUST_HOST`,
   `AUTH_GOOGLE_ID/SECRET`, `ENCRYPTION_KEY`, `CRON_SECRET`, `POLAR_ACCESS_TOKEN`,
   `POLAR_WEBHOOK_SECRET`, `POLAR_PRODUCT_ID`, `POLAR_SERVER=production`.
-- **NOT set yet:** `ITAD_API_KEY` (past discounts from IsThereAnyDeal; without it depth stays at 20%), `RESEND_API_KEY` / `AUTH_RESEND_KEY`, `ALERT_FROM_EMAIL` (blocks email
+- **NOT set yet:** `RESEND_API_KEY` / `AUTH_RESEND_KEY`, `ALERT_FROM_EMAIL` (blocks email
   magic-link login AND email alerts).
 - **GitHub repo secrets:** `DROPLET_HOST`, `DROPLET_USER` (root), `DROPLET_SSH_KEY`.
 

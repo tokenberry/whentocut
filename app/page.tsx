@@ -116,7 +116,7 @@ export default function Home() {
           </div>
           <div>
             <dt>Discount depth</dt>
-            <dd>It starts at 20%, the lowest cut that triggers Steam&apos;s wishlist emails, and goes deeper with each past discount.</dd>
+            <dd>It starts at 20%, the lowest cut that triggers Steam&apos;s wishlist emails, and goes deeper with each past discount you tell it about.</dd>
           </div>
         </dl>
         <p>

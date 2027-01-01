@@ -136,7 +136,7 @@ describe("recommend — unknown history", () => {
   it("says so instead of calling it a first discount", () => {
     const rec = recommend(baseInput({ now: new Date("2026-06-26T00:00:00Z"), priorDiscountCount: null }), SALES);
     expect(rec.suggestedDiscountPct).toBe(20);
-    expect(rec.reasons.join(" ")).toMatch(/couldn't check past discounts/);
+    expect(rec.reasons.join(" ")).toMatch(/doesn't publish past ones/);
   });
 });
 

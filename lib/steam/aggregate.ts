@@ -1,23 +1,21 @@
 import { fetchGameCore } from "./storeClient";
 import { fetchMarketStats } from "./steamSpyClient";
 import { findRivalAppids } from "./rivalSearch";
-import { fetchPriceHistory } from "./priceHistory";
 import { fetchCurrentPlayers } from "./webApiClient";
 import { GameSnapshot, Rival } from "./types";
 
 /**
  * Assemble a full GameSnapshot from the public sources: core store data + SteamSpy
- * market stats + live players + past discounts, plus rivals that share several of its tags.
+ * market stats + live players, plus rivals that share several of its tags.
  * Rival core data is fetched in parallel; failures for individual rivals are tolerated.
  */
 export async function buildSnapshot(appid: number): Promise<GameSnapshot | null> {
   const core = await fetchGameCore(appid);
   if (!core) return null;
 
-  const [stats, players, history] = await Promise.all([
+  const [stats, players] = await Promise.all([
     fetchMarketStats(appid),
     fetchCurrentPlayers(appid).catch(() => null),
-    fetchPriceHistory(appid),
   ]);
   stats.currentPlayers = players;
 
@@ -25,7 +23,6 @@ export async function buildSnapshot(appid: number): Promise<GameSnapshot | null>
 
   return {
     core,
-    history,
     stats,
     rivals,
     capturedAt: new Date().toISOString(),
