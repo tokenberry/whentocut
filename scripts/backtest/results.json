@@ -1,0 +1,590 @@
+{
+ "games": 187,
+ "facts": {
+  "seasonal_sales_joined": 0.885561,
+  "joined_all_five": 0.764706,
+  "discounts_per_game": 8.994652,
+  "outside_seasonal_share": 0.508323,
+  "off_season_discounts_per_game": 4.572193,
+  "days_discounted_actual": 0.165892,
+  "days_discounted_live": 0.115721,
+  "days_discounted_history": 0.115721,
+  "median_seasonal_depth_actual": 0.616981,
+  "median_seasonal_depth_live": 0.2,
+  "median_seasonal_depth_history": 0.5,
+  "actual_deeper_than_live": 0.96648,
+  "actual_deeper_than_history": 0.709497
+ },
+ "estimate": {
+  "live": {
+   "median_revenue_change": 0.007462,
+   "ci": [
+    -0.02258,
+    0.044433
+   ],
+   "share_better": 0.390374,
+   "share_worse": 0.15508,
+   "median_units_change": -0.197663,
+   "p10": -0.025579,
+   "p90": 0.050459,
+   "if_discount_buyers_review_half_as_often": -0.017294,
+   "if_discount_buyers_review_a_quarter_as_often": -0.050651,
+   "by_usual_depth": {
+    "under 50%": {
+     "games": 39,
+     "review_rate_1": [
+      -0.012081,
+      2,
+      13
+     ],
+     "review_rate_0.5": [
+      -0.041865,
+      6,
+      24
+     ],
+     "review_rate_0.25": [
+      -0.083001,
+      6,
+      30
+     ]
+    },
+    "50-69%": {
+     "games": 75,
+     "review_rate_1": [
+      -0.004216,
+      1,
+      16
+     ],
+     "review_rate_0.5": [
+      -0.043635,
+      2,
+      52
+     ],
+     "review_rate_0.25": [
+      -0.097586,
+      4,
+      62
+     ]
+    },
+    "70%+": {
+     "games": 65,
+     "review_rate_1": [
+      0.03302,
+      63,
+      0
+     ],
+     "review_rate_0.5": [
+      0.027286,
+      34,
+      11
+     ],
+     "review_rate_0.25": [
+      0.009709,
+      31,
+      27
+     ]
+    }
+   }
+  },
+  "history": {
+   "median_revenue_change": 0.0109,
+   "ci": [
+    0.000226,
+    0.020292
+   ],
+   "share_better": 0.411765,
+   "share_worse": 0.122995,
+   "median_units_change": -0.112657,
+   "p10": -0.021912,
+   "p90": 0.054044,
+   "if_discount_buyers_review_half_as_often": -0.011151,
+   "if_discount_buyers_review_a_quarter_as_often": -0.041511,
+   "by_usual_depth": {
+    "under 50%": {
+     "games": 39,
+     "review_rate_1": [
+      -0.008709,
+      3,
+      12
+     ],
+     "review_rate_0.5": [
+      -0.036125,
+      6,
+      23
+     ],
+     "review_rate_0.25": [
+      -0.074172,
+      6,
+      27
+     ]
+    },
+    "50-69%": {
+     "games": 75,
+     "review_rate_1": [
+      -0.000818,
+      2,
+      11
+     ],
+     "review_rate_0.5": [
+      -0.037905,
+      2,
+      48
+     ],
+     "review_rate_0.25": [
+      -0.088898,
+      4,
+      60
+     ]
+    },
+    "70%+": {
+     "games": 65,
+     "review_rate_1": [
+      0.036546,
+      64,
+      0
+     ],
+     "review_rate_0.5": [
+      0.033441,
+      41,
+      10
+     ],
+     "review_rate_0.25": [
+      0.01943,
+      31,
+      26
+     ]
+    }
+   }
+  },
+  "actual_timing_live_depth": {
+   "median_revenue_change": 0.010329,
+   "ci": [
+    -0.019464,
+    0.057241
+   ],
+   "share_better": 0.395722,
+   "share_worse": 0.0,
+   "median_units_change": -0.177467,
+   "p10": -0.005474,
+   "p90": 0.078293,
+   "if_discount_buyers_review_half_as_often": 0.018103,
+   "if_discount_buyers_review_a_quarter_as_often": 0.029024,
+   "by_usual_depth": {
+    "under 50%": {
+     "games": 39,
+     "review_rate_1": [
+      -0.00469,
+      1,
+      0
+     ],
+     "review_rate_0.5": [
+      -0.008062,
+      1,
+      0
+     ],
+     "review_rate_0.25": [
+      -0.012729,
+      1,
+      2
+     ]
+    },
+    "50-69%": {
+     "games": 75,
+     "review_rate_1": [
+      0.005817,
+      11,
+      0
+     ],
+     "review_rate_0.5": [
+      0.009714,
+      26,
+      0
+     ],
+     "review_rate_0.25": [
+      0.01501,
+      33,
+      0
+     ]
+    },
+    "70%+": {
+     "games": 65,
+     "review_rate_1": [
+      0.051889,
+      62,
+      0
+     ],
+     "review_rate_0.5": [
+      0.087821,
+      65,
+      0
+     ],
+     "review_rate_0.25": [
+      0.135575,
+      65,
+      0
+     ]
+    }
+   }
+  },
+  "seasonal_only_actual_depth": {
+   "median_revenue_change": -0.004106,
+   "ci": [
+    -0.009087,
+    -0.00108
+   ],
+   "share_better": 0.042781,
+   "share_worse": 0.13369,
+   "median_units_change": -0.063663,
+   "p10": -0.025159,
+   "p90": 0.004895,
+   "if_discount_buyers_review_half_as_often": -0.045587,
+   "if_discount_buyers_review_a_quarter_as_often": -0.098816,
+   "by_usual_depth": {
+    "under 50%": {
+     "games": 39,
+     "review_rate_1": [
+      -0.008757,
+      1,
+      12
+     ],
+     "review_rate_0.5": [
+      -0.038988,
+      0,
+      27
+     ],
+     "review_rate_0.25": [
+      -0.080794,
+      0,
+      37
+     ]
+    },
+    "50-69%": {
+     "games": 75,
+     "review_rate_1": [
+      -0.009565,
+      0,
+      13
+     ],
+     "review_rate_0.5": [
+      -0.053932,
+      0,
+      64
+     ],
+     "review_rate_0.25": [
+      -0.107842,
+      0,
+      73
+     ]
+    },
+    "70%+": {
+     "games": 65,
+     "review_rate_1": [
+      0.000163,
+      7,
+      0
+     ],
+     "review_rate_0.5": [
+      -0.041943,
+      0,
+      46
+     ],
+     "review_rate_0.25": [
+      -0.100609,
+      0,
+      61
+     ]
+    }
+   }
+  }
+ },
+ "fit": {
+  "seasonal": 0.106645,
+  "off_season": 0.148311,
+  "depth": 1.647333,
+  "ageing": 0.023691
+ },
+ "curve": {
+  "20": {
+   "seasonal_units": 1.546681,
+   "off_units": 1.612487,
+   "seasonal_revenue": 1.237345,
+   "seasonal_revenue_ci": [
+    0.834403,
+    1.647468
+   ]
+  },
+  "25": {
+   "seasonal_units": 1.679469,
+   "off_units": 1.750926,
+   "seasonal_revenue": 1.259602
+  },
+  "33": {
+   "seasonal_units": 1.916048,
+   "off_units": 1.99757,
+   "seasonal_revenue": 1.283752
+  },
+  "50": {
+   "seasonal_units": 2.535298,
+   "off_units": 2.643167,
+   "seasonal_revenue": 1.267649,
+   "seasonal_revenue_ci": [
+    0.965048,
+    1.647136
+   ]
+  },
+  "66": {
+   "seasonal_units": 3.299875,
+   "off_units": 3.440274,
+   "seasonal_revenue": 1.121957
+  },
+  "75": {
+   "seasonal_units": 3.827242,
+   "off_units": 3.99008,
+   "seasonal_revenue": 0.956811,
+   "seasonal_revenue_ci": [
+    0.74395,
+    1.218227
+   ]
+  },
+  "90": {
+   "seasonal_units": 4.900045,
+   "off_units": 5.108528,
+   "seasonal_revenue": 0.490005,
+   "seasonal_revenue_ci": [
+    0.364695,
+    0.619081
+   ]
+  }
+ },
+ "bands": [
+  {
+   "band": "0%-34%",
+   "mean_depth": 0.265266,
+   "units": 2.185066,
+   "revenue": 1.605443,
+   "revenue_ci": [
+    1.150769,
+    2.191115
+   ]
+  },
+  {
+   "band": "34%-55%",
+   "mean_depth": 0.479067,
+   "units": 2.616025,
+   "revenue": 1.362774,
+   "revenue_ci": [
+    1.156723,
+    1.577541
+   ]
+  },
+  {
+   "band": "55%-70%",
+   "mean_depth": 0.630758,
+   "units": 2.965504,
+   "revenue": 1.094989,
+   "revenue_ci": [
+    0.907131,
+    1.281049
+   ]
+  },
+  {
+   "band": "70%-100%",
+   "mean_depth": 0.793215,
+   "units": 4.157272,
+   "revenue": 0.859662,
+   "revenue_ci": [
+    0.725876,
+    1.027332
+   ]
+  }
+ ],
+ "per_game": [
+  {"appid": 296470, "name": "Mount Your Friends", "release": "2014-07-29", "live": 0.013, "history": 0.016, "actual_timing_live_depth": 0.033, "seasonal_only_actual_depth": -0.008, "depth": 0.69, "joined": 5, "off": 5, "reviews_per_month": 27},
+  {"appid": 467960, "name": "Home Behind", "release": "2016-06-02", "live": -0.012, "history": -0.009, "actual_timing_live_depth": -0.001, "seasonal_only_actual_depth": -0.013, "depth": 0.55, "joined": 5, "off": 4, "reviews_per_month": 37},
+  {"appid": 400910, "name": "Rabi-Ribi", "release": "2016-01-28", "live": -0.022, "history": -0.019, "actual_timing_live_depth": -0.005, "seasonal_only_actual_depth": -0.02, "depth": 0.508, "joined": 5, "off": 7, "reviews_per_month": 110},
+  {"appid": 206190, "name": "Gunpoint", "release": "2013-06-03", "live": 0.013, "history": 0.017, "actual_timing_live_depth": 0.02, "seasonal_only_actual_depth": -0.006, "depth": 0.674, "joined": 5, "off": 3, "reviews_per_month": 54},
+  {"appid": 368360, "name": "60 Seconds!", "release": "2015-05-25", "live": 0.038, "history": 0.041, "actual_timing_live_depth": 0.025, "seasonal_only_actual_depth": -0.007, "depth": 0.9, "joined": 1, "off": 2, "reviews_per_month": 181},
+  {"appid": 265930, "name": "Goat Simulator", "release": "2014-04-01", "live": 0.031, "history": 0.034, "actual_timing_live_depth": 0.05, "seasonal_only_actual_depth": 0.0, "depth": 0.739, "joined": 5, "off": 5, "reviews_per_month": 293},
+  {"appid": 221540, "name": "DG2: Defense Grid 2", "release": "2014-09-23", "live": 0.029, "history": 0.032, "actual_timing_live_depth": 0.013, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 1, "off": 2, "reviews_per_month": 21},
+  {"appid": 285900, "name": "Gang Beasts", "release": "2017-12-12", "live": 0.007, "history": 0.01, "actual_timing_live_depth": -0.002, "seasonal_only_actual_depth": -0.005, "depth": 0.35, "joined": 2, "off": 2, "reviews_per_month": 287},
+  {"appid": 293760, "name": "Automation - The Car Company Tycoon Game", "release": "2015-03-12", "live": 0.0, "history": 0.004, "actual_timing_live_depth": 0.003, "seasonal_only_actual_depth": -0.003, "depth": 0.15, "joined": 5, "off": 2, "reviews_per_month": 153},
+  {"appid": 225080, "name": "Brothers - A Tale of Two Sons", "release": "2013-09-03", "live": 0.062, "history": 0.066, "actual_timing_live_depth": 0.092, "seasonal_only_actual_depth": 0.014, "depth": 0.8, "joined": 5, "off": 7, "reviews_per_month": 150},
+  {"appid": 418030, "name": "Subsistence", "release": "2016-10-25", "live": -0.002, "history": 0.001, "actual_timing_live_depth": 0.001, "seasonal_only_actual_depth": -0.003, "depth": 0.19, "joined": 5, "off": 2, "reviews_per_month": 146},
+  {"appid": 242680, "name": "Nuclear Throne", "release": "2015-12-05", "live": 0.03, "history": 0.033, "actual_timing_live_depth": 0.003, "seasonal_only_actual_depth": 0.002, "depth": null, "joined": 0, "off": 1, "reviews_per_month": 159},
+  {"appid": 597220, "name": "West of Loathing", "release": "2017-08-10", "live": -0.007, "history": -0.004, "actual_timing_live_depth": -0.005, "seasonal_only_actual_depth": -0.003, "depth": 0.319, "joined": 5, "off": 1, "reviews_per_month": 106},
+  {"appid": 398850, "name": "Epistory - Typing Chronicles", "release": "2016-03-30", "live": -0.0, "history": 0.003, "actual_timing_live_depth": 0.026, "seasonal_only_actual_depth": -0.01, "depth": 0.637, "joined": 5, "off": 8, "reviews_per_month": 59},
+  {"appid": 345180, "name": "Victor Vran ARPG", "release": "2015-07-24", "live": 0.009, "history": 0.012, "actual_timing_live_depth": 0.016, "seasonal_only_actual_depth": -0.005, "depth": 0.647, "joined": 5, "off": 3, "reviews_per_month": 22},
+  {"appid": 394310, "name": "Punch Club", "release": "2016-01-08", "live": -0.004, "history": -0.001, "actual_timing_live_depth": 0.005, "seasonal_only_actual_depth": -0.007, "depth": 0.553, "joined": 5, "off": 4, "reviews_per_month": 63},
+  {"appid": 407330, "name": "Sakura Dungeon", "release": "2016-06-03", "live": -0.028, "history": -0.025, "actual_timing_live_depth": 0.015, "seasonal_only_actual_depth": -0.034, "depth": 0.566, "joined": 5, "off": 12, "reviews_per_month": 19},
+  {"appid": 331670, "name": "The Jackbox Party Pack", "release": "2014-11-26", "live": -0.012, "history": -0.009, "actual_timing_live_depth": -0.002, "seasonal_only_actual_depth": -0.011, "depth": 0.526, "joined": 5, "off": 4, "reviews_per_month": 19},
+  {"appid": 362680, "name": "Fran Bow", "release": "2015-08-27", "live": 0.009, "history": 0.012, "actual_timing_live_depth": 0.013, "seasonal_only_actual_depth": -0.003, "depth": 0.619, "joined": 5, "off": 3, "reviews_per_month": 121},
+  {"appid": 286160, "name": "Tabletop Simulator", "release": "2015-06-05", "live": -0.006, "history": -0.003, "actual_timing_live_depth": -0.004, "seasonal_only_actual_depth": -0.003, "depth": 0.5, "joined": 5, "off": 1, "reviews_per_month": 715},
+  {"appid": 247080, "name": "Crypt of the NecroDancer", "release": "2015-04-23", "live": 0.071, "history": 0.074, "actual_timing_live_depth": 0.123, "seasonal_only_actual_depth": 0.022, "depth": 0.8, "joined": 5, "off": 11, "reviews_per_month": 267},
+  {"appid": 268870, "name": "Satellite Reign", "release": "2015-08-27", "live": 0.079, "history": 0.083, "actual_timing_live_depth": 0.09, "seasonal_only_actual_depth": 0.011, "depth": 0.85, "joined": 5, "off": 3, "reviews_per_month": 17},
+  {"appid": 346940, "name": "Shadowrun: Hong Kong - Extended Edition", "release": "2015-08-20", "live": 0.033, "history": 0.036, "actual_timing_live_depth": 0.072, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 5, "off": 13, "reviews_per_month": 41},
+  {"appid": 238460, "name": "BattleBlock Theater®", "release": "2014-05-15", "live": 0.05, "history": 0.054, "actual_timing_live_depth": 0.069, "seasonal_only_actual_depth": 0.002, "depth": 0.8, "joined": 5, "off": 6, "reviews_per_month": 524},
+  {"appid": 446020, "name": "Jalopy", "release": "2018-03-28", "live": -0.038, "history": -0.035, "actual_timing_live_depth": -0.008, "seasonal_only_actual_depth": -0.034, "depth": 0.466, "joined": 5, "off": 6, "reviews_per_month": 86},
+  {"appid": 333950, "name": "Medieval Engineers", "release": "2015-02-19", "live": -0.025, "history": -0.022, "actual_timing_live_depth": -0.007, "seasonal_only_actual_depth": -0.021, "depth": 0.3, "joined": 5, "off": 5, "reviews_per_month": 78},
+  {"appid": 299740, "name": "Miscreated", "release": "2018-12-18", "live": -0.036, "history": -0.033, "actual_timing_live_depth": -0.007, "seasonal_only_actual_depth": -0.032, "depth": 0.46, "joined": 5, "off": 8, "reviews_per_month": 227},
+  {"appid": 244770, "name": "StarMade", "release": "2014-12-04", "live": -0.015, "history": -0.012, "actual_timing_live_depth": -0.005, "seasonal_only_actual_depth": -0.014, "depth": 0.486, "joined": 4, "off": 4, "reviews_per_month": 13},
+  {"appid": 282140, "name": "SOMA", "release": "2015-09-21", "live": 0.091, "history": 0.095, "actual_timing_live_depth": 0.103, "seasonal_only_actual_depth": 0.019, "depth": 0.857, "joined": 5, "off": 2, "reviews_per_month": 355},
+  {"appid": 204360, "name": "Castle Crashers®", "release": "2012-09-26", "live": 0.05, "history": 0.054, "actual_timing_live_depth": 0.069, "seasonal_only_actual_depth": 0.002, "depth": 0.8, "joined": 5, "off": 6, "reviews_per_month": 876},
+  {"appid": 300570, "name": "Infinifactory", "release": "2015-06-30", "live": 0.007, "history": 0.011, "actual_timing_live_depth": 0.011, "seasonal_only_actual_depth": -0.002, "depth": 0.579, "joined": 5, "off": 3, "reviews_per_month": 21},
+  {"appid": 555220, "name": "Detention", "release": "2017-01-12", "live": 0.005, "history": 0.009, "actual_timing_live_depth": 0.013, "seasonal_only_actual_depth": -0.007, "depth": 0.634, "joined": 5, "off": 3, "reviews_per_month": 59},
+  {"appid": 527430, "name": "Warhammer 40,000: Inquisitor - Martyr", "release": "2018-06-05", "live": -0.009, "history": -0.005, "actual_timing_live_depth": 0.006, "seasonal_only_actual_depth": -0.014, "depth": 0.589, "joined": 5, "off": 7, "reviews_per_month": 266},
+  {"appid": 247000, "name": "Talisman: Digital Classic Edition", "release": "2014-02-25", "live": 0.027, "history": 0.031, "actual_timing_live_depth": 0.043, "seasonal_only_actual_depth": 0.002, "depth": 0.71, "joined": 5, "off": 6, "reviews_per_month": 62},
+  {"appid": 464350, "name": "Screeps: World", "release": "2016-11-16", "live": -0.02, "history": -0.017, "actual_timing_live_depth": -0.005, "seasonal_only_actual_depth": -0.019, "depth": 0.5, "joined": 4, "off": 4, "reviews_per_month": 20},
+  {"appid": 442070, "name": "Drawful 2", "release": "2016-06-20", "live": 0.031, "history": 0.035, "actual_timing_live_depth": 0.056, "seasonal_only_actual_depth": 0.036, "depth": 0.46, "joined": 5, "off": 5, "reviews_per_month": 16},
+  {"appid": 473690, "name": "Absolver", "release": "2017-08-29", "live": 0.033, "history": 0.036, "actual_timing_live_depth": 0.048, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 5, "off": 6, "reviews_per_month": 85},
+  {"appid": 252470, "name": "Space Pirates And Zombies 2", "release": "2017-11-07", "live": -0.011, "history": -0.007, "actual_timing_live_depth": 0.007, "seasonal_only_actual_depth": -0.015, "depth": 0.571, "joined": 4, "off": 6, "reviews_per_month": 26},
+  {"appid": 745880, "name": "Touhou Tenkuushou ~ Hidden Star in Four Seasons.", "release": "2017-11-17", "live": 0.027, "history": 0.031, "actual_timing_live_depth": 0.0, "seasonal_only_actual_depth": 0.0, "depth": null, "joined": 0, "off": 0, "reviews_per_month": 18},
+  {"appid": 397340, "name": "SimplePlanes", "release": "2015-12-17", "live": 0.013, "history": 0.017, "actual_timing_live_depth": 0.031, "seasonal_only_actual_depth": -0.008, "depth": 0.691, "joined": 5, "off": 5, "reviews_per_month": 104},
+  {"appid": 339800, "name": "HuniePop", "release": "2015-01-19", "live": 0.033, "history": 0.036, "actual_timing_live_depth": 0.038, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 5, "off": 2, "reviews_per_month": 265},
+  {"appid": 434170, "name": "The Jackbox Party Pack 3", "release": "2016-10-17", "live": -0.018, "history": -0.014, "actual_timing_live_depth": -0.008, "seasonal_only_actual_depth": -0.012, "depth": 0.363, "joined": 5, "off": 4, "reviews_per_month": 92},
+  {"appid": 397950, "name": "Clustertruck", "release": "2016-09-27", "live": -0.004, "history": -0.001, "actual_timing_live_depth": 0.007, "seasonal_only_actual_depth": -0.008, "depth": 0.53, "joined": 5, "off": 5, "reviews_per_month": 120},
+  {"appid": 383980, "name": "Rivals of Aether", "release": "2017-03-28", "live": -0.016, "history": -0.013, "actual_timing_live_depth": -0.005, "seasonal_only_actual_depth": -0.013, "depth": 0.5, "joined": 5, "off": 4, "reviews_per_month": 440},
+  {"appid": 280160, "name": "Aragami", "release": "2016-10-04", "live": 0.036, "history": 0.04, "actual_timing_live_depth": 0.041, "seasonal_only_actual_depth": 0.002, "depth": 0.721, "joined": 5, "off": 3, "reviews_per_month": 119},
+  {"appid": 311690, "name": "Enter the Gungeon", "release": "2016-04-05", "live": -0.028, "history": -0.025, "actual_timing_live_depth": -0.006, "seasonal_only_actual_depth": -0.025, "depth": 0.5, "joined": 5, "off": 9, "reviews_per_month": 1447},
+  {"appid": 240760, "name": "Wasteland 2: Director's Cut", "release": "2014-09-18", "live": 0.007, "history": 0.01, "actual_timing_live_depth": 0.014, "seasonal_only_actual_depth": -0.007, "depth": 0.634, "joined": 5, "off": 3, "reviews_per_month": 13},
+  {"appid": 440650, "name": "Niche - a genetics survival game", "release": "2017-09-21", "live": -0.057, "history": -0.054, "actual_timing_live_depth": -0.01, "seasonal_only_actual_depth": -0.054, "depth": 0.47, "joined": 5, "off": 8, "reviews_per_month": 56},
+  {"appid": 464060, "name": "RUINER", "release": "2017-09-26", "live": 0.004, "history": 0.008, "actual_timing_live_depth": 0.022, "seasonal_only_actual_depth": -0.01, "depth": 0.651, "joined": 5, "off": 6, "reviews_per_month": 112},
+  {"appid": 634160, "name": "Cattails | Become a Cat!", "release": "2017-12-01", "live": -0.034, "history": -0.031, "actual_timing_live_depth": -0.007, "seasonal_only_actual_depth": -0.031, "depth": 0.375, "joined": 5, "off": 6, "reviews_per_month": 33},
+  {"appid": 204880, "name": "Sins of a Solar Empire®: Rebellion", "release": "2012-06-12", "live": 0.001, "history": 0.004, "actual_timing_live_depth": 0.054, "seasonal_only_actual_depth": -0.018, "depth": 0.691, "joined": 5, "off": 12, "reviews_per_month": 94},
+  {"appid": 254200, "name": "FortressCraft Evolved!", "release": "2015-11-09", "live": 0.063, "history": 0.066, "actual_timing_live_depth": 0.094, "seasonal_only_actual_depth": 0.014, "depth": 0.8, "joined": 5, "off": 7, "reviews_per_month": 18},
+  {"appid": 599460, "name": "Weapon Shop Fantasy", "release": "2017-03-27", "live": -0.034, "history": -0.031, "actual_timing_live_depth": -0.003, "seasonal_only_actual_depth": -0.033, "depth": 0.526, "joined": 5, "off": 7, "reviews_per_month": 13},
+  {"appid": 215530, "name": "The Incredible Adventures of Van Helsing", "release": "2013-05-22", "live": 0.106, "history": 0.109, "actual_timing_live_depth": 0.113, "seasonal_only_actual_depth": 0.013, "depth": 0.9, "joined": 5, "off": 4, "reviews_per_month": 113},
+  {"appid": 239820, "name": "Game Dev Tycoon", "release": "2013-08-29", "live": -0.012, "history": -0.009, "actual_timing_live_depth": -0.005, "seasonal_only_actual_depth": -0.008, "depth": 0.489, "joined": 5, "off": 3, "reviews_per_month": 332},
+  {"appid": 343780, "name": "Cat Goes Fishing", "release": "2015-01-19", "live": 0.006, "history": 0.01, "actual_timing_live_depth": -0.003, "seasonal_only_actual_depth": -0.008, "depth": 0.33, "joined": 2, "off": 2, "reviews_per_month": 85},
+  {"appid": 598960, "name": "Mashinky", "release": "2018-10-06", "live": 0.027, "history": 0.032, "actual_timing_live_depth": 0.0, "seasonal_only_actual_depth": 0.0, "depth": null, "joined": 0, "off": 0, "reviews_per_month": 26},
+  {"appid": 304650, "name": "SUNLESS SEA", "release": "2015-02-06", "live": -0.002, "history": 0.001, "actual_timing_live_depth": 0.012, "seasonal_only_actual_depth": -0.012, "depth": 0.614, "joined": 4, "off": 6, "reviews_per_month": 58},
+  {"appid": 356570, "name": "Party Hard", "release": "2015-08-25", "live": -0.009, "history": -0.006, "actual_timing_live_depth": 0.002, "seasonal_only_actual_depth": -0.006, "depth": 0.5, "joined": 5, "off": 5, "reviews_per_month": 61},
+  {"appid": 452570, "name": "Battle Chef Brigade Deluxe", "release": "2017-11-20", "live": -0.007, "history": -0.004, "actual_timing_live_depth": -0.001, "seasonal_only_actual_depth": -0.006, "depth": 0.442, "joined": 4, "off": 3, "reviews_per_month": 21},
+  {"appid": 250520, "name": "UnderRail", "release": "2015-12-18", "live": -0.006, "history": -0.002, "actual_timing_live_depth": -0.001, "seasonal_only_actual_depth": -0.007, "depth": 0.529, "joined": 4, "off": 2, "reviews_per_month": 85},
+  {"appid": 341000, "name": "Mad Games Tycoon", "release": "2016-09-13", "live": -0.02, "history": -0.017, "actual_timing_live_depth": -0.005, "seasonal_only_actual_depth": -0.017, "depth": 0.5, "joined": 5, "off": 4, "reviews_per_month": 29},
+  {"appid": 65800, "name": "Dungeon Defenders", "release": "2011-10-18", "live": 0.032, "history": 0.036, "actual_timing_live_depth": 0.042, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 4, "off": 3, "reviews_per_month": 83},
+  {"appid": 437920, "name": "Tricky Towers", "release": "2016-08-02", "live": -0.01, "history": -0.007, "actual_timing_live_depth": 0.009, "seasonal_only_actual_depth": -0.016, "depth": 0.604, "joined": 5, "off": 6, "reviews_per_month": 162},
+  {"appid": 239840, "name": "Dead State: Reanimated", "release": "2014-12-04", "live": 0.032, "history": 0.035, "actual_timing_live_depth": 0.035, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 3, "off": 3, "reviews_per_month": 13},
+  {"appid": 221260, "name": "Little Inferno", "release": "2012-11-19", "live": 0.015, "history": 0.018, "actual_timing_live_depth": 0.026, "seasonal_only_actual_depth": -0.003, "depth": 0.653, "joined": 5, "off": 5, "reviews_per_month": 63},
+  {"appid": 237850, "name": "Dreamfall Chapters", "release": "2017-07-21", "live": 0.023, "history": 0.026, "actual_timing_live_depth": 0.028, "seasonal_only_actual_depth": -0.004, "depth": 0.723, "joined": 5, "off": 2, "reviews_per_month": 23},
+  {"appid": 414340, "name": "Hellblade: Senua's Sacrifice", "release": "2017-08-07", "live": -0.003, "history": 0.0, "actual_timing_live_depth": 0.016, "seasonal_only_actual_depth": -0.014, "depth": 0.631, "joined": 5, "off": 5, "reviews_per_month": 798},
+  {"appid": 293780, "name": "Crawl", "release": "2017-04-11", "live": 0.005, "history": 0.009, "actual_timing_live_depth": 0.013, "seasonal_only_actual_depth": -0.006, "depth": 0.581, "joined": 5, "off": 3, "reviews_per_month": 53},
+  {"appid": 361800, "name": "Tree of Life", "release": "2017-08-17", "live": 0.026, "history": 0.03, "actual_timing_live_depth": 0.0, "seasonal_only_actual_depth": 0.0, "depth": null, "joined": 0, "off": 0, "reviews_per_month": 18},
+  {"appid": 220740, "name": "Chaos on Deponia", "release": "2012-11-06", "live": 0.64, "history": 0.643, "actual_timing_live_depth": 1.004, "seasonal_only_actual_depth": 0.573, "depth": 0.9, "joined": 5, "off": 16, "reviews_per_month": 21},
+  {"appid": 373420, "name": "Divinity: Original Sin - Enhanced Edition", "release": "2015-10-27", "live": 0.01, "history": 0.013, "actual_timing_live_depth": 0.026, "seasonal_only_actual_depth": -0.004, "depth": 0.663, "joined": 5, "off": 6, "reviews_per_month": 283},
+  {"appid": 636480, "name": "Ravenfield", "release": "2017-05-18", "live": -0.01, "history": -0.007, "actual_timing_live_depth": -0.006, "seasonal_only_actual_depth": -0.009, "depth": 0.337, "joined": 4, "off": 4, "reviews_per_month": 1008},
+  {"appid": 356040, "name": "Sheltered", "release": "2016-03-15", "live": 0.036, "history": 0.039, "actual_timing_live_depth": 0.063, "seasonal_only_actual_depth": 0.003, "depth": 0.75, "joined": 5, "off": 8, "reviews_per_month": 54},
+  {"appid": 244210, "name": "Assetto Corsa", "release": "2014-12-19", "live": 0.024, "history": 0.028, "actual_timing_live_depth": 0.032, "seasonal_only_actual_depth": -0.003, "depth": 0.724, "joined": 5, "off": 2, "reviews_per_month": 714},
+  {"appid": 366220, "name": "Wurm Unlimited", "release": "2015-10-21", "live": 0.031, "history": 0.035, "actual_timing_live_depth": 0.043, "seasonal_only_actual_depth": -0.002, "depth": 0.75, "joined": 5, "off": 4, "reviews_per_month": 18},
+  {"appid": 282070, "name": "This War of Mine", "release": "2014-11-14", "live": 0.032, "history": 0.036, "actual_timing_live_depth": 0.055, "seasonal_only_actual_depth": -0.0, "depth": 0.75, "joined": 5, "off": 9, "reviews_per_month": 785},
+  {"appid": 396750, "name": "EVERSPACE™", "release": "2017-05-25", "live": 0.064, "history": 0.067, "actual_timing_live_depth": 0.079, "seasonal_only_actual_depth": 0.009, "depth": 0.817, "joined": 5, "off": 5, "reviews_per_month": 164},
+  {"appid": 353640, "name": "Train Valley", "release": "2015-09-16", "live": 0.037, "history": 0.04, "actual_timing_live_depth": 0.048, "seasonal_only_actual_depth": 0.002, "depth": 0.73, "joined": 5, "off": 5, "reviews_per_month": 35},
+  {"appid": 200710, "name": "Torchlight II", "release": "2012-09-20", "live": -0.022, "history": -0.019, "actual_timing_live_depth": -0.004, "seasonal_only_actual_depth": -0.019, "depth": 0.5, "joined": 5, "off": 5, "reviews_per_month": 288},
+  {"appid": 239070, "name": "Hammerwatch", "release": "2013-08-12", "live": 0.041, "history": 0.044, "actual_timing_live_depth": 0.042, "seasonal_only_actual_depth": 0.0, "depth": 0.776, "joined": 5, "off": 1, "reviews_per_month": 15},
+  {"appid": 40700, "name": "Machinarium", "release": "2009-10-16", "live": 0.012, "history": 0.015, "actual_timing_live_depth": 0.026, "seasonal_only_actual_depth": -0.009, "depth": 0.706, "joined": 5, "off": 3, "reviews_per_month": 104},
+  {"appid": 400170, "name": "The Incredible Adventures of Van Helsing: Final Cut", "release": "2015-11-06", "live": 0.106, "history": 0.109, "actual_timing_live_depth": 0.113, "seasonal_only_actual_depth": 0.013, "depth": 0.9, "joined": 5, "off": 4, "reviews_per_month": 32},
+  {"appid": 48000, "name": "LIMBO", "release": "2011-08-02", "live": 0.049, "history": 0.053, "actual_timing_live_depth": 0.055, "seasonal_only_actual_depth": 0.001, "depth": 0.799, "joined": 5, "off": 4, "reviews_per_month": 217},
+  {"appid": 367520, "name": "Hollow Knight", "release": "2017-02-24", "live": -0.005, "history": -0.001, "actual_timing_live_depth": -0.004, "seasonal_only_actual_depth": -0.005, "depth": 0.47, "joined": 4, "off": 2, "reviews_per_month": 3581},
+  {"appid": 223830, "name": "Xenonauts", "release": "2014-06-16", "live": 0.033, "history": 0.036, "actual_timing_live_depth": 0.036, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 5, "off": 2, "reviews_per_month": 30},
+  {"appid": 455980, "name": "Judgment: Apocalypse Survival Simulation", "release": "2018-05-03", "live": -0.062, "history": -0.058, "actual_timing_live_depth": -0.008, "seasonal_only_actual_depth": -0.059, "depth": 0.36, "joined": 5, "off": 10, "reviews_per_month": 30},
+  {"appid": 521890, "name": "Hello Neighbor", "release": "2017-12-08", "live": -0.003, "history": 0.0, "actual_timing_live_depth": 0.012, "seasonal_only_actual_depth": -0.016, "depth": 0.532, "joined": 5, "off": 6, "reviews_per_month": 115},
+  {"appid": 207170, "name": "Legend of Grimrock", "release": "2012-04-11", "live": 0.01, "history": 0.013, "actual_timing_live_depth": 0.017, "seasonal_only_actual_depth": -0.002, "depth": 0.64, "joined": 5, "off": 2, "reviews_per_month": 24},
+  {"appid": 361280, "name": "Turmoil", "release": "2016-06-02", "live": 0.003, "history": 0.006, "actual_timing_live_depth": 0.005, "seasonal_only_actual_depth": -0.001, "depth": 0.576, "joined": 5, "off": 2, "reviews_per_month": 156},
+  {"appid": 397060, "name": "Faeria", "release": "2017-03-08", "live": -0.01, "history": -0.007, "actual_timing_live_depth": 0.006, "seasonal_only_actual_depth": -0.015, "depth": 0.6, "joined": 5, "off": 5, "reviews_per_month": 14},
+  {"appid": 315460, "name": "Dig or Die", "release": "2018-07-10", "live": -0.013, "history": -0.009, "actual_timing_live_depth": -0.005, "seasonal_only_actual_depth": -0.009, "depth": 0.3, "joined": 5, "off": 3, "reviews_per_month": 31},
+  {"appid": 262060, "name": "Darkest Dungeon®", "release": "2016-01-19", "live": 0.021, "history": 0.024, "actual_timing_live_depth": 0.038, "seasonal_only_actual_depth": -0.003, "depth": 0.713, "joined": 5, "off": 6, "reviews_per_month": 1707},
+  {"appid": 365450, "name": "Hacknet", "release": "2015-08-12", "live": 0.067, "history": 0.07, "actual_timing_live_depth": 0.101, "seasonal_only_actual_depth": 0.018, "depth": 0.8, "joined": 5, "off": 9, "reviews_per_month": 135},
+  {"appid": 107200, "name": "Space Pirates and Zombies", "release": "2011-08-15", "live": -0.011, "history": -0.007, "actual_timing_live_depth": 0.007, "seasonal_only_actual_depth": -0.015, "depth": 0.571, "joined": 4, "off": 6, "reviews_per_month": 10},
+  {"appid": 268910, "name": "Cuphead", "release": "2017-09-29", "live": -0.013, "history": -0.01, "actual_timing_live_depth": -0.001, "seasonal_only_actual_depth": -0.011, "depth": 0.237, "joined": 5, "off": 2, "reviews_per_month": 1194},
+  {"appid": 253250, "name": "Stonehearth", "release": "2018-07-25", "live": 0.027, "history": 0.032, "actual_timing_live_depth": 0.0, "seasonal_only_actual_depth": 0.0, "depth": null, "joined": 0, "off": 0, "reviews_per_month": 124},
+  {"appid": 453090, "name": "Parkitect", "release": "2018-11-29", "live": -0.004, "history": -0.001, "actual_timing_live_depth": -0.002, "seasonal_only_actual_depth": -0.003, "depth": 0.237, "joined": 5, "off": 2, "reviews_per_month": 96},
+  {"appid": 688470, "name": "Han Xiongnu Wars", "release": "2017-12-07", "live": -0.024, "history": -0.021, "actual_timing_live_depth": -0.005, "seasonal_only_actual_depth": -0.031, "depth": 0.435, "joined": 4, "off": 4, "reviews_per_month": 42},
+  {"appid": 304730, "name": "Train Fever", "release": "2014-09-04", "live": 0.064, "history": 0.067, "actual_timing_live_depth": 0.063, "seasonal_only_actual_depth": 0.007, "depth": 0.85, "joined": 4, "off": 3, "reviews_per_month": 13},
+  {"appid": 451340, "name": "Gold Mining Simulator", "release": "2017-10-13", "live": -0.079, "history": -0.076, "actual_timing_live_depth": -0.011, "seasonal_only_actual_depth": -0.076, "depth": 0.5, "joined": 5, "off": 6, "reviews_per_month": 209},
+  {"appid": 404540, "name": "Nex Machina", "release": "2017-06-20", "live": 0.009, "history": 0.013, "actual_timing_live_depth": 0.012, "seasonal_only_actual_depth": -0.002, "depth": 0.632, "joined": 5, "off": 1, "reviews_per_month": 10},
+  {"appid": 552590, "name": "The Sexy Brutale", "release": "2017-04-11", "live": -0.005, "history": -0.002, "actual_timing_live_depth": -0.003, "seasonal_only_actual_depth": -0.01, "depth": 0.5, "joined": 4, "off": 3, "reviews_per_month": 15},
+  {"appid": 323220, "name": "Vagante", "release": "2018-02-21", "live": 0.012, "history": 0.016, "actual_timing_live_depth": -0.002, "seasonal_only_actual_depth": 0.0, "depth": 0.34, "joined": 2, "off": 0, "reviews_per_month": 48},
+  {"appid": 610180, "name": "The Jackbox Party Pack 4", "release": "2017-10-18", "live": -0.018, "history": -0.015, "actual_timing_live_depth": -0.008, "seasonal_only_actual_depth": -0.012, "depth": 0.413, "joined": 5, "off": 4, "reviews_per_month": 36},
+  {"appid": 351510, "name": "Quiplash", "release": "2015-06-30", "live": -0.015, "history": -0.012, "actual_timing_live_depth": -0.005, "seasonal_only_actual_depth": -0.012, "depth": 0.5, "joined": 5, "off": 4, "reviews_per_month": 17},
+  {"appid": 445190, "name": "Expeditions: Viking", "release": "2017-04-27", "live": -0.004, "history": -0.0, "actual_timing_live_depth": 0.009, "seasonal_only_actual_depth": -0.011, "depth": 0.618, "joined": 5, "off": 3, "reviews_per_month": 31},
+  {"appid": 113200, "name": "The Binding of Isaac", "release": "2011-09-28", "live": 0.027, "history": 0.031, "actual_timing_live_depth": 0.0, "seasonal_only_actual_depth": 0.0, "depth": null, "joined": 0, "off": 0, "reviews_per_month": 214},
+  {"appid": 314660, "name": "Oddworld: New 'n' Tasty", "release": "2015-02-25", "live": 0.026, "history": 0.03, "actual_timing_live_depth": 0.028, "seasonal_only_actual_depth": -0.0, "depth": 0.72, "joined": 3, "off": 3, "reviews_per_month": 20},
+  {"appid": 25000, "name": "Overgrowth", "release": "2017-10-16", "live": -0.005, "history": -0.002, "actual_timing_live_depth": 0.003, "seasonal_only_actual_depth": -0.009, "depth": 0.549, "joined": 4, "off": 3, "reviews_per_month": 54},
+  {"appid": 257170, "name": "Rebuild 3: Gangs of Deadsville", "release": "2015-05-29", "live": -0.017, "history": -0.014, "actual_timing_live_depth": 0.0, "seasonal_only_actual_depth": -0.018, "depth": 0.553, "joined": 5, "off": 5, "reviews_per_month": 13},
+  {"appid": 248820, "name": "Risk of Rain (2013)", "release": "2013-11-08", "live": 0.032, "history": 0.035, "actual_timing_live_depth": 0.026, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 3, "off": 0, "reviews_per_month": 133},
+  {"appid": 433340, "name": "Slime Rancher", "release": "2017-08-01", "live": -0.022, "history": -0.019, "actual_timing_live_depth": 0.005, "seasonal_only_actual_depth": -0.026, "depth": 0.587, "joined": 5, "off": 6, "reviews_per_month": 1330},
+  {"appid": 425580, "name": "The Room Two", "release": "2016-07-05", "live": 0.017, "history": 0.02, "actual_timing_live_depth": 0.019, "seasonal_only_actual_depth": 0.0, "depth": 0.672, "joined": 5, "off": 1, "reviews_per_month": 163},
+  {"appid": 412740, "name": "Audioshield", "release": "2016-04-05", "live": -0.002, "history": 0.001, "actual_timing_live_depth": 0.002, "seasonal_only_actual_depth": -0.005, "depth": 0.574, "joined": 5, "off": 1, "reviews_per_month": 13},
+  {"appid": 341800, "name": "Keep Talking and Nobody Explodes", "release": "2015-10-08", "live": -0.003, "history": 0.0, "actual_timing_live_depth": 0.014, "seasonal_only_actual_depth": -0.018, "depth": 0.673, "joined": 5, "off": 5, "reviews_per_month": 127},
+  {"appid": 307670, "name": "Hard West", "release": "2015-11-18", "live": 0.145, "history": 0.149, "actual_timing_live_depth": 0.174, "seasonal_only_actual_depth": 0.049, "depth": 0.9, "joined": 5, "off": 7, "reviews_per_month": 39},
+  {"appid": 633460, "name": "Tannenberg", "release": "2017-11-16", "live": -0.025, "history": -0.022, "actual_timing_live_depth": 0.001, "seasonal_only_actual_depth": -0.027, "depth": 0.566, "joined": 5, "off": 7, "reviews_per_month": 121},
+  {"appid": 219640, "name": "Chivalry: Medieval Warfare", "release": "2012-10-16", "live": 0.069, "history": 0.073, "actual_timing_live_depth": 0.089, "seasonal_only_actual_depth": 0.015, "depth": 0.813, "joined": 5, "off": 5, "reviews_per_month": 242},
+  {"appid": 364420, "name": "Roguelands", "release": "2016-06-13", "live": -0.011, "history": -0.007, "actual_timing_live_depth": -0.004, "seasonal_only_actual_depth": -0.007, "depth": 0.504, "joined": 5, "off": 2, "reviews_per_month": 23},
+  {"appid": 321360, "name": "Primal Carnage: Extinction", "release": "2015-04-03", "live": -0.001, "history": 0.003, "actual_timing_live_depth": 0.01, "seasonal_only_actual_depth": -0.009, "depth": 0.6, "joined": 5, "off": 2, "reviews_per_month": 78},
+  {"appid": 503560, "name": "911 Operator", "release": "2017-02-24", "live": 0.122, "history": 0.126, "actual_timing_live_depth": 0.187, "seasonal_only_actual_depth": 0.053, "depth": 0.834, "joined": 5, "off": 9, "reviews_per_month": 284},
+  {"appid": 327090, "name": "Out of Reach", "release": "2018-07-13", "live": 0.115, "history": 0.119, "actual_timing_live_depth": 0.276, "seasonal_only_actual_depth": 0.079, "depth": 0.79, "joined": 5, "off": 12, "reviews_per_month": 21},
+  {"appid": 248390, "name": "Craft The World", "release": "2014-11-24", "live": 0.033, "history": 0.037, "actual_timing_live_depth": 0.037, "seasonal_only_actual_depth": -0.002, "depth": 0.757, "joined": 5, "off": 2, "reviews_per_month": 153},
+  {"appid": 443810, "name": "This Is the Police", "release": "2016-08-02", "live": 0.032, "history": 0.036, "actual_timing_live_depth": 0.046, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 4, "off": 4, "reviews_per_month": 82},
+  {"appid": 326410, "name": "Windward", "release": "2015-05-12", "live": 0.008, "history": 0.011, "actual_timing_live_depth": 0.01, "seasonal_only_actual_depth": -0.003, "depth": 0.643, "joined": 5, "off": 1, "reviews_per_month": 14},
+  {"appid": 602520, "name": "NEKOPARA Vol. 3", "release": "2017-05-25", "live": -0.026, "history": -0.023, "actual_timing_live_depth": -0.007, "seasonal_only_actual_depth": -0.021, "depth": 0.4, "joined": 5, "off": 7, "reviews_per_month": 115},
+  {"appid": 252610, "name": "Death Road to Canada", "release": "2016-07-21", "live": -0.024, "history": -0.021, "actual_timing_live_depth": -0.002, "seasonal_only_actual_depth": -0.023, "depth": 0.537, "joined": 5, "off": 6, "reviews_per_month": 80},
+  {"appid": 274940, "name": "Depth", "release": "2014-11-03", "live": 0.028, "history": 0.032, "actual_timing_live_depth": 0.047, "seasonal_only_actual_depth": -0.001, "depth": 0.738, "joined": 5, "off": 5, "reviews_per_month": 225},
+  {"appid": 319510, "name": "Five Nights at Freddy's", "release": "2014-08-19", "live": 0.03, "history": 0.033, "actual_timing_live_depth": 0.014, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 2, "off": 0, "reviews_per_month": 235},
+  {"appid": 300380, "name": "Road Redemption", "release": "2017-10-04", "live": -0.051, "history": -0.048, "actual_timing_live_depth": 0.009, "seasonal_only_actual_depth": -0.056, "depth": 0.6, "joined": 5, "off": 8, "reviews_per_month": 124},
+  {"appid": 35720, "name": "Trine 2: Complete Story", "release": "2013-06-06", "live": 0.029, "history": 0.032, "actual_timing_live_depth": 0.114, "seasonal_only_actual_depth": -0.008, "depth": 0.743, "joined": 5, "off": 9, "reviews_per_month": 100},
+  {"appid": 424030, "name": "War of Rights", "release": "2018-12-03", "live": -0.004, "history": -0.001, "actual_timing_live_depth": -0.004, "seasonal_only_actual_depth": -0.004, "depth": 0.491, "joined": 4, "off": 2, "reviews_per_month": 150},
+  {"appid": 386940, "name": "Ultimate Chicken Horse", "release": "2016-03-04", "live": -0.016, "history": -0.013, "actual_timing_live_depth": -0.004, "seasonal_only_actual_depth": -0.013, "depth": 0.488, "joined": 5, "off": 5, "reviews_per_month": 436},
+  {"appid": 378720, "name": "Thea: The Awakening", "release": "2015-11-20", "live": 0.001, "history": 0.004, "actual_timing_live_depth": 0.01, "seasonal_only_actual_depth": -0.005, "depth": 0.606, "joined": 5, "off": 4, "reviews_per_month": 23},
+  {"appid": 283640, "name": "Salt and Sanctuary", "release": "2016-05-17", "live": 0.023, "history": 0.026, "actual_timing_live_depth": 0.029, "seasonal_only_actual_depth": 0.0, "depth": 0.684, "joined": 5, "off": 2, "reviews_per_month": 210},
+  {"appid": 617830, "name": "SUPERHOT VR", "release": "2017-05-25", "live": -0.049, "history": -0.046, "actual_timing_live_depth": -0.011, "seasonal_only_actual_depth": -0.044, "depth": 0.338, "joined": 5, "off": 10, "reviews_per_month": 117},
+  {"appid": 249590, "name": "Teslagrad", "release": "2013-12-13", "live": 0.097, "history": 0.101, "actual_timing_live_depth": 0.1, "seasonal_only_actual_depth": 0.005, "depth": 0.9, "joined": 5, "off": 1, "reviews_per_month": 13},
+  {"appid": 327860, "name": "Salt", "release": "2018-02-06", "live": 0.033, "history": 0.036, "actual_timing_live_depth": 0.046, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 5, "off": 3, "reviews_per_month": 17},
+  {"appid": 451020, "name": "Battle Chasers: Nightwar", "release": "2017-10-03", "live": 0.023, "history": 0.026, "actual_timing_live_depth": 0.042, "seasonal_only_actual_depth": -0.005, "depth": 0.729, "joined": 5, "off": 5, "reviews_per_month": 76},
+  {"appid": 251060, "name": "Wargame: Red Dragon", "release": "2014-04-17", "live": 0.045, "history": 0.049, "actual_timing_live_depth": 0.054, "seasonal_only_actual_depth": 0.002, "depth": 0.787, "joined": 5, "off": 4, "reviews_per_month": 170},
+  {"appid": 234650, "name": "Shadowrun Returns", "release": "2013-07-25", "live": 0.033, "history": 0.036, "actual_timing_live_depth": 0.067, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 5, "off": 12, "reviews_per_month": 59},
+  {"appid": 228380, "name": "Wreckfest", "release": "2018-06-14", "live": -0.009, "history": -0.005, "actual_timing_live_depth": 0.003, "seasonal_only_actual_depth": -0.011, "depth": 0.574, "joined": 5, "off": 4, "reviews_per_month": 436},
+  {"appid": 722060, "name": "Dominions 5 - Warriors of the Faith", "release": "2017-11-27", "live": -0.03, "history": -0.027, "actual_timing_live_depth": -0.009, "seasonal_only_actual_depth": -0.024, "depth": 0.396, "joined": 5, "off": 5, "reviews_per_month": 35},
+  {"appid": 211820, "name": "Starbound", "release": "2016-07-22", "live": -0.012, "history": -0.009, "actual_timing_live_depth": -0.006, "seasonal_only_actual_depth": -0.007, "depth": 0.359, "joined": 5, "off": 3, "reviews_per_month": 3255},
+  {"appid": 580200, "name": "Yonder: The Cloud Catcher Chronicles", "release": "2017-07-17", "live": -0.021, "history": -0.017, "actual_timing_live_depth": -0.006, "seasonal_only_actual_depth": -0.017, "depth": 0.476, "joined": 5, "off": 3, "reviews_per_month": 31},
+  {"appid": 448510, "name": "Overcooked", "release": "2016-08-03", "live": 0.025, "history": 0.028, "actual_timing_live_depth": 0.053, "seasonal_only_actual_depth": -0.002, "depth": 0.726, "joined": 5, "off": 9, "reviews_per_month": 165},
+  {"appid": 58610, "name": "Wargame: European Escalation", "release": "2012-02-22", "live": 0.042, "history": 0.046, "actual_timing_live_depth": 0.046, "seasonal_only_actual_depth": -0.001, "depth": 0.789, "joined": 5, "off": 3, "reviews_per_month": 14},
+  {"appid": 22100, "name": "Mount & Blade", "release": "2008-11-03", "live": 0.027, "history": 0.03, "actual_timing_live_depth": 0.041, "seasonal_only_actual_depth": -0.002, "depth": 0.732, "joined": 5, "off": 4, "reviews_per_month": 62},
+  {"appid": 571310, "name": "SteamWorld Dig 2", "release": "2017-09-22", "live": -0.015, "history": -0.011, "actual_timing_live_depth": 0.002, "seasonal_only_actual_depth": -0.016, "depth": 0.56, "joined": 5, "off": 3, "reviews_per_month": 39},
+  {"appid": 665360, "name": "Comedy Night", "release": "2017-08-24", "live": -0.036, "history": -0.033, "actual_timing_live_depth": 0.005, "seasonal_only_actual_depth": -0.043, "depth": 0.617, "joined": 5, "off": 11, "reviews_per_month": 88},
+  {"appid": 527230, "name": "For The King", "release": "2018-04-19", "live": -0.026, "history": -0.022, "actual_timing_live_depth": 0.005, "seasonal_only_actual_depth": -0.028, "depth": 0.574, "joined": 5, "off": 10, "reviews_per_month": 388},
+  {"appid": 405640, "name": "Pony Island", "release": "2016-01-04", "live": 0.011, "history": 0.014, "actual_timing_live_depth": 0.016, "seasonal_only_actual_depth": -0.004, "depth": 0.669, "joined": 5, "off": 2, "reviews_per_month": 65},
+  {"appid": 324510, "name": "Boundless", "release": "2018-09-11", "live": -0.04, "history": -0.036, "actual_timing_live_depth": -0.007, "seasonal_only_actual_depth": -0.036, "depth": 0.447, "joined": 5, "off": 6, "reviews_per_month": 23},
+  {"appid": 227300, "name": "Euro Truck Simulator 2", "release": "2012-10-12", "live": 0.033, "history": 0.037, "actual_timing_live_depth": 0.078, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 5, "off": 12, "reviews_per_month": 7605},
+  {"appid": 98800, "name": "Dungeons of Dredmor", "release": "2011-07-13", "live": -0.006, "history": -0.003, "actual_timing_live_depth": -0.004, "seasonal_only_actual_depth": -0.003, "depth": 0.5, "joined": 5, "off": 1, "reviews_per_month": 19},
+  {"appid": 558990, "name": "Opus Magnum", "release": "2017-12-07", "live": -0.008, "history": -0.005, "actual_timing_live_depth": -0.004, "seasonal_only_actual_depth": -0.004, "depth": 0.455, "joined": 5, "off": 3, "reviews_per_month": 67},
+  {"appid": 108200, "name": "Ticket to Ride: Classic Edition", "release": "2012-05-24", "live": 0.004, "history": 0.008, "actual_timing_live_depth": 0.004, "seasonal_only_actual_depth": -0.005, "depth": 0.6, "joined": 3, "off": 2, "reviews_per_month": 76},
+  {"appid": 477160, "name": "Human Fall Flat", "release": "2016-07-22", "live": -0.033, "history": -0.03, "actual_timing_live_depth": 0.003, "seasonal_only_actual_depth": -0.035, "depth": 0.574, "joined": 5, "off": 9, "reviews_per_month": 3710},
+  {"appid": 588650, "name": "Dead Cells", "release": "2018-08-06", "live": -0.031, "history": -0.027, "actual_timing_live_depth": -0.006, "seasonal_only_actual_depth": -0.026, "depth": 0.334, "joined": 5, "off": 8, "reviews_per_month": 1645},
+  {"appid": 485980, "name": "Syrian Warfare", "release": "2017-02-21", "live": 0.018, "history": 0.021, "actual_timing_live_depth": 0.051, "seasonal_only_actual_depth": -0.007, "depth": 0.72, "joined": 5, "off": 8, "reviews_per_month": 52},
+  {"appid": 18500, "name": "Defense Grid: The Awakening", "release": "2008-12-08", "live": 0.029, "history": 0.032, "actual_timing_live_depth": 0.013, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 1, "off": 2, "reviews_per_month": 27},
+  {"appid": 410110, "name": "12 is Better Than 6", "release": "2015-11-20", "live": 0.036, "history": 0.039, "actual_timing_live_depth": 0.07, "seasonal_only_actual_depth": 0.002, "depth": 0.74, "joined": 5, "off": 10, "reviews_per_month": 35},
+  {"appid": 301320, "name": "NoLimits 2 Roller Coaster Simulation", "release": "2014-08-21", "live": -0.006, "history": -0.003, "actual_timing_live_depth": -0.006, "seasonal_only_actual_depth": -0.003, "depth": 0.4, "joined": 4, "off": 1, "reviews_per_month": 16},
+  {"appid": 384190, "name": "ABZU", "release": "2016-08-02", "live": -0.035, "history": -0.032, "actual_timing_live_depth": 0.001, "seasonal_only_actual_depth": -0.04, "depth": 0.579, "joined": 5, "off": 11, "reviews_per_month": 144},
+  {"appid": 388880, "name": "Oxenfree", "release": "2016-01-14", "live": 0.016, "history": 0.019, "actual_timing_live_depth": 0.023, "seasonal_only_actual_depth": -0.003, "depth": 0.632, "joined": 5, "off": 3, "reviews_per_month": 64},
+  {"appid": 366090, "name": "Colony Survival", "release": "2017-06-16", "live": 0.027, "history": 0.031, "actual_timing_live_depth": 0.0, "seasonal_only_actual_depth": 0.0, "depth": null, "joined": 0, "off": 0, "reviews_per_month": 115},
+  {"appid": 583470, "name": "The End Is Nigh", "release": "2017-07-12", "live": 0.028, "history": 0.032, "actual_timing_live_depth": 0.031, "seasonal_only_actual_depth": -0.003, "depth": 0.741, "joined": 4, "off": 3, "reviews_per_month": 32},
+  {"appid": 239030, "name": "Papers, Please", "release": "2013-08-08", "live": -0.0, "history": 0.003, "actual_timing_live_depth": -0.003, "seasonal_only_actual_depth": -0.003, "depth": 0.5, "joined": 3, "off": 2, "reviews_per_month": 636},
+  {"appid": 410340, "name": "Liftoff®: FPV Drone Racing", "release": "2018-09-13", "live": -0.004, "history": -0.0, "actual_timing_live_depth": -0.001, "seasonal_only_actual_depth": -0.004, "depth": 0.206, "joined": 5, "off": 2, "reviews_per_month": 91},
+  {"appid": 332570, "name": "Amazing Frog?", "release": "2014-11-21", "live": 0.019, "history": 0.022, "actual_timing_live_depth": 0.002, "seasonal_only_actual_depth": -0.003, "depth": 0.1, "joined": 1, "off": 1, "reviews_per_month": 121},
+  {"appid": 274190, "name": "Broforce", "release": "2015-10-15", "live": 0.033, "history": 0.036, "actual_timing_live_depth": 0.052, "seasonal_only_actual_depth": 0.0, "depth": 0.75, "joined": 5, "off": 7, "reviews_per_month": 431},
+  {"appid": 386620, "name": "Cook, Serve, Delicious! 2!!", "release": "2017-09-13", "live": 0.015, "history": 0.019, "actual_timing_live_depth": 0.045, "seasonal_only_actual_depth": -0.008, "depth": 0.684, "joined": 5, "off": 8, "reviews_per_month": 32},
+  {"appid": 4000, "name": "Garry's Mod", "release": "2006-11-29", "live": -0.006, "history": -0.002, "actual_timing_live_depth": 0.004, "seasonal_only_actual_depth": -0.011, "depth": 0.531, "joined": 5, "off": 4, "reviews_per_month": 12810},
+  {"appid": 201790, "name": "Orcs Must Die! 2", "release": "2012-07-30", "live": 0.038, "history": 0.041, "actual_timing_live_depth": 0.043, "seasonal_only_actual_depth": 0.0, "depth": 0.766, "joined": 5, "off": 2, "reviews_per_month": 88},
+  {"appid": 418240, "name": "Shadow Tactics: Blades of the Shogun", "release": "2016-12-06", "live": 0.031, "history": 0.035, "actual_timing_live_depth": 0.1, "seasonal_only_actual_depth": -0.005, "depth": 0.753, "joined": 5, "off": 8, "reviews_per_month": 496},
+  {"appid": 333300, "name": "ADOM (Ancient Domains Of Mystery)", "release": "2015-11-16", "live": 0.013, "history": 0.016, "actual_timing_live_depth": 0.004, "seasonal_only_actual_depth": -0.008, "depth": 0.1, "joined": 2, "off": 1, "reviews_per_month": 13},
+  {"appid": 435400, "name": "Hidden Folks", "release": "2017-02-15", "live": -0.002, "history": 0.002, "actual_timing_live_depth": 0.004, "seasonal_only_actual_depth": -0.006, "depth": 0.573, "joined": 5, "off": 3, "reviews_per_month": 98},
+  {"appid": 312520, "name": "Rain World", "release": "2017-03-28", "live": 0.0, "history": 0.004, "actual_timing_live_depth": 0.008, "seasonal_only_actual_depth": -0.002, "depth": 0.542, "joined": 4, "off": 3, "reviews_per_month": 73},
+  {"appid": 654880, "name": "Dream Daddy: A Dad Dating Simulator", "release": "2017-07-20", "live": 0.018, "history": 0.022, "actual_timing_live_depth": 0.002, "seasonal_only_actual_depth": -0.009, "depth": null, "joined": 0, "off": 4, "reviews_per_month": 47},
+  {"appid": 214340, "name": "Deponia", "release": "2012-08-06", "live": 0.496, "history": 0.499, "actual_timing_live_depth": 0.756, "seasonal_only_actual_depth": 0.413, "depth": 0.9, "joined": 5, "off": 12, "reviews_per_month": 75},
+  {"appid": 232010, "name": "Euro Truck Simulator", "release": "2013-03-08", "live": 0.07, "history": 0.073, "actual_timing_live_depth": 0.114, "seasonal_only_actual_depth": 0.021, "depth": 0.8, "joined": 5, "off": 11, "reviews_per_month": 53},
+  {"appid": 294100, "name": "RimWorld", "release": "2018-10-17", "live": 0.022, "history": 0.026, "actual_timing_live_depth": 0.002, "seasonal_only_actual_depth": 0.0, "depth": 0.1, "joined": 1, "off": 0, "reviews_per_month": 2324},
+  {"appid": 70400, "name": "Recettear: An Item Shop's Tale", "release": "2010-10-15", "live": 0.04, "history": 0.043, "actual_timing_live_depth": 0.039, "seasonal_only_actual_depth": 0.0, "depth": 0.781, "joined": 4, "off": 1, "reviews_per_month": 39},
+  {"appid": 541210, "name": "Cold Waters", "release": "2017-06-05", "live": -0.006, "history": -0.003, "actual_timing_live_depth": -0.004, "seasonal_only_actual_depth": -0.003, "depth": 0.5, "joined": 5, "off": 1, "reviews_per_month": 54},
+  {"appid": 338170, "name": "Ratz Instagib", "release": "2016-07-27", "live": 0.045, "history": 0.049, "actual_timing_live_depth": 0.053, "seasonal_only_actual_depth": 0.005, "depth": 0.8, "joined": 3, "off": 4, "reviews_per_month": 16},
+  {"appid": 251110, "name": "INFRA", "release": "2016-01-15", "live": -0.002, "history": 0.001, "actual_timing_live_depth": 0.037, "seasonal_only_actual_depth": -0.021, "depth": 0.692, "joined": 5, "off": 7, "reviews_per_month": 24}
+ ]
+}

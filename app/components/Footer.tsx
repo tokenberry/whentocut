@@ -7,6 +7,7 @@ export default function Footer() {
         <Link href="/">Check a game</Link>
         <Link href="/steam-sale-dates">Steam sale dates</Link>
         <Link href="/steam-discount-rules">Steam discount rules</Link>
+        <Link href="/steam-discount-backtest">Our back-test</Link>
       </nav>
       <p>
         WhenToCut gives advice only. You set the discount yourself in Steamworks. Not affiliated with Valve or
