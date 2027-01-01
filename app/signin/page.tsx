@@ -19,7 +19,7 @@ export default async function SignIn({
   return (
     <div className="container">
       <h1>Sign in to WhenToCut</h1>
-      <p className="muted">Save games, get discount alerts, and connect your Steam data.</p>
+      <p className="muted">Track your game and connect your Steamworks sales data.</p>
 
       <div className="panel" style={{ maxWidth: 420 }}>
         {googleEnabled && (

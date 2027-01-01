@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
 import { untrackGame } from "./actions";
-import { FREE_TRACK_LIMIT } from "@/lib/plan";
+import { FREE_TRACK_LIMIT, proOnSale } from "@/lib/plan";
 import ConnectSteamForm from "./ConnectSteamForm";
 
 export const metadata: Metadata = { title: "Your account", robots: { index: false } };
@@ -28,7 +28,6 @@ export default async function Account({
   ]);
 
   const isPro = session.user.plan === "PRO";
-  const billingReady = Boolean(process.env.POLAR_ACCESS_TOKEN && process.env.POLAR_PRODUCT_ID);
   const checkoutHref =
     `/api/polar/checkout?products=${process.env.POLAR_PRODUCT_ID}` +
     `&customerExternalId=${session.user.id}` +
@@ -71,16 +70,20 @@ export default async function Account({
         )}
         {!isPro && (
           <div style={{ marginTop: 12 }}>
-            <p className="muted">
-              Free plan tracks {FREE_TRACK_LIMIT} game. Pro unlocks unlimited tracked
-              games + alerts.
-            </p>
-            {billingReady ? (
-              <a href={checkoutHref} className="btn">
-                Upgrade to Pro for $9.99 a month
-              </a>
+            {proOnSale() ? (
+              <>
+                <p className="muted">
+                  The free plan tracks {FREE_TRACK_LIMIT} game. Pro tracks as many as you like and emails you alerts.
+                </p>
+                <a href={checkoutHref} className="btn">
+                  Upgrade to Pro for $9.99 a month
+                </a>
+              </>
             ) : (
-              <p className="muted"><em>Billing isn&apos;t configured yet.</em></p>
+              <p className="muted">
+                The free plan tracks {FREE_TRACK_LIMIT} game. Pro is coming soon, with unlimited tracked games and
+                email alerts.
+              </p>
             )}
           </div>
         )}
