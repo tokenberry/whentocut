@@ -50,7 +50,9 @@ Resend (email). Pure heuristic engine in `lib/recommendation`; Steam data in `li
    `ALERT_FROM_EMAIL` in `.env`; add a daily cron:
    `0 9 * * * curl -fsS -X POST https://whentocut.com/api/cron/evaluate -H "x-cron-secret: $CRON_SECRET"`.
    (Also enables email magic-link login.)
-2. **Verify Polar end-to-end:** confirm checkout opens; confirm a real subscription flips a
+2. **Put Pro on sale:** it shows as coming soon while the Polar account is in test mode. Once
+   Polar accepts live payments, set `PRO_ON_SALE="true"` in `.env` and run `pm2 reload whentocut`.
+   Then **verify Polar end-to-end:** confirm checkout opens; confirm a real subscription flips a
    user to PRO via webhook (or send a Polar test event). Then consider gating **alerts to Pro**.
 3. **Harden `scripts/deploy.sh` self-update bug:** the script `git reset`s itself mid-run, so
    Bash keeps executing the OLD in-memory version that deploy. Re-exec the script after the
