@@ -12,17 +12,21 @@ export default function RecommendationCard({
   rec,
   basePriceCents,
   currency,
+  currentDiscountPct = 0,
   heading: Heading = "h2",
 }: {
   rec: Recommendation;
   basePriceCents: number | null;
   currency: string | null;
+  currentDiscountPct?: number;
   heading?: "h2" | "h3";
 }) {
   const pct = rec.suggestedDiscountPct;
   return (
     <section className={`rec ${rec.action}`}>
-      <Heading className="rec-action">{ACTION_LABEL[rec.action]}</Heading>
+      <Heading className="rec-action">
+        {currentDiscountPct > 0 ? `Already on sale at ${currentDiscountPct}% off` : ACTION_LABEL[rec.action]}
+      </Heading>
       {pct !== null && (
         <div className="price-tag">
           <span className="pct">-{pct}%</span>

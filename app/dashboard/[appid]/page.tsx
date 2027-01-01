@@ -145,7 +145,12 @@ export default async function Dashboard({
           <p>{noAdvice}</p>
         </section>
       ) : (
-        <RecommendationCard rec={rec} basePriceCents={core.basePriceCents} currency={core.currency} />
+        <RecommendationCard
+          rec={rec}
+          basePriceCents={core.basePriceCents}
+          currency={core.currency}
+          currentDiscountPct={core.currentDiscountPct}
+        />
       )}
 
       {/* Current state */}
