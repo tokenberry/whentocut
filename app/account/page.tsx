@@ -76,8 +76,8 @@ export default async function Account({
               games + alerts.
             </p>
             {billingReady ? (
-              <a href={checkoutHref} className="badge schedule_for_sale" style={{ display: "inline-block", padding: "10px 16px", textDecoration: "none", marginTop: 6 }}>
-                Upgrade to Pro — $9.99/mo
+              <a href={checkoutHref} className="btn">
+                Upgrade to Pro for $9.99 a month
               </a>
             ) : (
               <p className="muted"><em>Billing isn&apos;t configured yet.</em></p>

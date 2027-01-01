@@ -432,7 +432,8 @@ input::placeholder {
 input[aria-invalid="true"] {
   border-color: var(--red);
 }
-button {
+button,
+.btn {
   font: inherit;
   font-weight: 700;
   background: var(--accent);
@@ -442,8 +443,13 @@ button {
   padding: 13px 22px;
   cursor: pointer;
 }
-button:hover {
+button:hover,
+.btn:hover {
   background: #8bd0f8;
+}
+.btn {
+  display: inline-block;
+  text-decoration: none;
 }
 button:disabled {
   opacity: 0.6;
