@@ -34,9 +34,18 @@ export interface RecordOptions {
   now?: () => Date;
   /** Pause between requests, so the job never competes with the site for Steam's limits. */
   gapMs?: number;
+  /** The same for follower counts. Steam publishes no limit, and refused one every 10 seconds within minutes. */
+  followerGapMs?: number;
+  /** Wait after Steam says we ask too often. */
+  busyWaitMs?: number;
 }
 
-export async function recordDay({ now = () => new Date(), gapMs = 3000 }: RecordOptions = {}): Promise<void> {
+export async function recordDay({
+  now = () => new Date(),
+  gapMs = 3000,
+  followerGapMs = 20_000,
+  busyWaitMs = 5 * 60_000,
+}: RecordOptions = {}): Promise<void> {
   const day = utcDay(now());
   // Figures read after midnight belong to the next day.
   const dayOver = () => utcDay(now()).getTime() !== day.getTime();
@@ -45,7 +54,7 @@ export async function recordDay({ now = () => new Date(), gapMs = 3000 }: Record
   await refreshRivals(now, gapMs, dayOver);
   await recordPrices(day, gapMs, dayOver);
   await recordAdvice(day, now());
-  await recordFollowers(day, gapMs, dayOver);
+  await recordFollowers(day, followerGapMs, busyWaitMs, dayOver);
 }
 
 async function addGames(): Promise<void> {
@@ -196,7 +205,7 @@ export function adviceFor(
   };
 }
 
-async function recordFollowers(day: Date, gapMs: number, dayOver: () => boolean): Promise<void> {
+async function recordFollowers(day: Date, gapMs: number, busyWaitMs: number, dayOver: () => boolean): Promise<void> {
   const [games, missing] = await Promise.all([
     prisma.recordedGame.findMany({ where: { recordedAs: { in: WITH_FOLLOWERS } }, orderBy: { recordedAs: "asc" } }),
     prisma.dailyRecord.findMany({ where: { day, followers: null }, select: { appid: true } }),
@@ -204,6 +213,8 @@ async function recordFollowers(day: Date, gapMs: number, dayOver: () => boolean)
   const todo = new Set(missing.map((r) => r.appid));
   let failuresInARow = 0;
   for (const { appid } of games.filter((g) => todo.has(g.appid))) {
+    if (dayOver()) return;
+    let wait = gapMs;
     try {
       const followers = await fetchFollowers(appid);
       if (dayOver()) return;
@@ -211,9 +222,11 @@ async function recordFollowers(day: Date, gapMs: number, dayOver: () => boolean)
       failuresInARow = 0;
     } catch (e) {
       console.error(`Recorder: followers for ${appid} didn't load`, e);
-      if (e instanceof SteamBusyError || ++failuresInARow === 3) return;
+      if (++failuresInARow === 3) return;
+      // The skipped game is read on the next hourly run.
+      if (e instanceof SteamBusyError) wait = busyWaitMs;
     }
-    await sleep(gapMs);
+    await sleep(wait);
   }
 }
 
