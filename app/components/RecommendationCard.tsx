@@ -38,24 +38,27 @@ export default function RecommendationCard({
           ) : null}
         </div>
       )}
-      <dl className="rec-facts">
-        {rec.window && (
+      {/* A game already on sale gets a status, not advice, so there is nothing to rate. */}
+      {currentDiscountPct === 0 && (
+        <dl className="rec-facts">
+          {rec.window && (
+            <div>
+              <dt>{rec.window.label}</dt>
+              <dd>{formatRange(rec.window.start, rec.window.end)}</dd>
+            </div>
+          )}
+          {rec.actByDate && (
+            <div>
+              <dt>{rec.action === "blocked" ? "Clear from" : "Act by"}</dt>
+              <dd>{formatDate(rec.actByDate)}</dd>
+            </div>
+          )}
           <div>
-            <dt>{rec.window.label}</dt>
-            <dd>{formatRange(rec.window.start, rec.window.end)}</dd>
+            <dt>Confidence</dt>
+            <dd>{Math.round(rec.confidence * 100)}%</dd>
           </div>
-        )}
-        {rec.actByDate && (
-          <div>
-            <dt>{rec.action === "blocked" ? "Clear from" : "Act by"}</dt>
-            <dd>{formatDate(rec.actByDate)}</dd>
-          </div>
-        )}
-        <div>
-          <dt>Confidence</dt>
-          <dd>{Math.round(rec.confidence * 100)}%</dd>
-        </div>
-      </dl>
+        </dl>
+      )}
       <ul className="reasons">
         {rec.reasons.map((r) => (
           <li key={r}>{r}</li>
