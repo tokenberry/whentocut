@@ -9,7 +9,9 @@ export default async function Header() {
       <Link href="/" className="brand">
         When<span>ToCut</span>
       </Link>
-      <nav className="site-nav">
+      <nav className="site-nav" aria-label="Main">
+        <Link href="/steam-sale-dates">Sale dates</Link>
+        <Link href="/steam-discount-rules">Discount rules</Link>
         {session?.user ? (
           <>
             <Link href="/account">Account</Link>

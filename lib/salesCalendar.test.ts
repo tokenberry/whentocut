@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { activeSale, nextSeasonalSale, daysUntil, SteamSale } from "./salesCalendar";
+import { activeSale, nextSeasonalSale, daysUntil, SteamSale, STEAM_SALES, STEAM_FESTS } from "./salesCalendar";
 
 const SALES: SteamSale[] = [
   { name: "Summer", kind: "seasonal", start: "2026-06-25", end: "2026-07-09", cooldownExempt: true },
@@ -30,5 +30,21 @@ describe("nextSeasonalSale", () => {
 describe("daysUntil", () => {
   it("counts days to a target date", () => {
     expect(daysUntil("2026-06-25", new Date("2026-06-20T00:00:00Z"))).toBe(5);
+  });
+});
+
+describe("shipped calendar", () => {
+  it("has well-formed, chronological, non-overlapping seasonal sales", () => {
+    STEAM_SALES.forEach((s, i) => {
+      expect(s.start < s.end).toBe(true);
+      if (i > 0) expect(STEAM_SALES[i - 1].end < s.start).toBe(true);
+    });
+  });
+
+  it("has well-formed fests in start order", () => {
+    STEAM_FESTS.forEach((f, i) => {
+      expect(f.start < f.end).toBe(true);
+      if (i > 0) expect(STEAM_FESTS[i - 1].start <= f.start).toBe(true);
+    });
   });
 });
