@@ -55,11 +55,9 @@ function replay(release: string, useHistory: boolean): Cut[] {
       {
         currentPriceCents: 1999, basePriceCents: 1999, currentDiscountPct: 0,
         releaseDate: release,
-        // The live site has no discount history, so it always sends these two as null and 0.
-        // The with-history run leaves the cooldown out too: seasonal sales are exempt from it, but
-        // the engine does not know that and would wrongly block the Winter Sale after the Autumn one.
-        lastDiscountEndedAt: null,
-        priorDiscountCount: useHistory ? cuts.length : 0,
+        // What the developer enters in the past-discounts form. Left blank, the site sends null for both.
+        lastDiscountEndedAt: useHistory ? (last?.end ?? null) : null,
+        priorDiscountCount: useHistory ? cuts.length : null,
         lastPriceIncreaseAt: null, playerTrend: null, rivalsOnSaleFraction: null,
         wishlistCount: null, recentWishlistAdds: null,
         now: new Date(t),

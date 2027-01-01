@@ -27,7 +27,8 @@ import { formatDate } from "../format";
  * timed, sized discount recommendation with explicit reasons. No I/O — fully testable.
  *
  * Decision order:
- *  1. Hard Steam constraints (cooldown, price-increase lockout) can BLOCK.
+ *  1. Hard Steam constraints can BLOCK: the price-increase lockout always, the 30-day discount
+ *     cooldown only when no seasonal sale is live or imminent, because those are exempt.
  *  2. Game must be old enough to discount (skip the early full-price window).
  *  3. If a seasonal sale is live or imminent, recommend discounting into it.
  *  4. Otherwise, if demand signals are weak, steer toward the next seasonal sale.
@@ -54,14 +55,23 @@ export function recommend(
     };
   }
 
+  const live = activeSale(now, sales);
+  const next = nextSeasonalSale(now, sales);
+  const daysToNext = next ? daysUntil(next.start, now) : Infinity;
+  const upcoming =
+    live?.kind === "seasonal" ? live : daysToNext <= VALVE_REVIEW_LEAD_DAYS + 7 ? next : null;
+
   // 1. Hard Steam constraints.
   const cooldown = cooldownRemainingDays(input.lastDiscountEndedAt, now);
   const lockout = priceIncreaseLockoutRemainingDays(input.lastPriceIncreaseAt, now);
-  if (cooldown > 0 || lockout > 0) {
+  if (lockout > 0 || (cooldown > 0 && !upcoming?.cooldownExempt)) {
     if (cooldown > 0) {
       reasons.push(
         `Steam's 30-day discount cooldown is active — ${cooldown} day(s) remaining before a new discount is allowed.`,
       );
+      if (next?.cooldownExempt && lockout === 0) {
+        reasons.push(`${next.name} (${formatDate(next.start)}) is exempt from this cooldown, so you can still join it.`);
+      }
     }
     if (lockout > 0) {
       reasons.push(
@@ -77,7 +87,6 @@ export function recommend(
     reasons.push(
       `Only ${age} day(s) since release — hold full price through the launch window (first ~${MIN_AGE_BEFORE_DISCOUNT_DAYS} days) to protect perceived value.`,
     );
-    const next = nextSeasonalSale(now, sales);
     if (next) {
       reasons.push(
         `Plan the first discount for ${next.name} (${formatDate(next.start)}).`,
@@ -93,13 +102,15 @@ export function recommend(
     };
   }
 
-  const depth = escalatedDepthPct(input.priorDiscountCount);
-  const erosion = valueErosionRisk(input.priorDiscountCount, age);
+  const depth = escalatedDepthPct(input.priorDiscountCount ?? 0);
+  const erosion = valueErosionRisk(input.priorDiscountCount ?? 0, age);
 
   // 3. Seasonal sale live or imminent → discount into it (cooldown-exempt, max visibility).
-  const live = activeSale(now, sales);
-  const next = nextSeasonalSale(now, sales);
-  const daysToNext = next ? daysUntil(next.start, now) : Infinity;
+  if (cooldown > 0) {
+    reasons.push(
+      "Your last discount ended less than 30 days ago, but seasonal sales are exempt from that cooldown. Enter the discount for the seasonal sale itself, because a custom discount isn't exempt.",
+    );
+  }
 
   if (live && live.kind === "seasonal") {
     reasons.push(
@@ -186,7 +197,10 @@ function blocked(reasons: string[], now: Date, remainingDays: number): Recommend
   };
 }
 
-function depthReason(priorCount: number, depth: number): string {
+function depthReason(priorCount: number | null, depth: number): string {
+  if (priorCount === null) {
+    return `Suggested depth: ${depth}%. This is the depth for a first discount, because Steam doesn't publish past ones. If you've discounted before, go deeper.`;
+  }
   if (priorCount === 0) {
     return `Suggested depth: ${depth}% — start shallow on the first discount and deepen over future sales.`;
   }

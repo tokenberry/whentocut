@@ -4,31 +4,34 @@ import results from "@/scripts/backtest/results.json";
 
 export const metadata = pageMetadata(
   "/steam-discount-backtest",
-  "We back-tested our Steam discount advice on 187 indie games",
-  "What 187 indie games did with Steam discounts in 2019 and 2020, what WhenToCut would have told them, and why the estimated revenue came out about even.",
+  "How deep should a Steam discount go? Data from 187 indie games",
+  "Estimated revenue at each discount depth for 187 indie games on Steam in 2019 and 2020, and how WhenToCut's own advice would have done: about even.",
 );
 
 const { facts, estimate, bands } = results;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
-const change = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x * 100).toFixed(1)}%`;
+const change = (x: number) => {
+  const size = Math.abs(x * 100).toFixed(1);
+  return `${size === "0.0" ? "" : x > 0 ? "+" : "−"}${size}%`;
+};
 const BAND_LABELS = ["Under 35% off", "35% to 54% off", "55% to 70% off", "Over 70% off"];
 const SCALE = 240; // right edge of the chart, where 100 is a normal full-price day
 
 const GROUPS = [
-  { label: "Under 50% off", ...estimate.live.by_usual_depth["under 50%"] },
-  { label: "50% to 69% off", ...estimate.live.by_usual_depth["50-69%"] },
-  { label: "70% off or more", ...estimate.live.by_usual_depth["70%+"] },
+  { label: "Under 50% off", ...estimate.history.by_usual_depth["under 50%"] },
+  { label: "50% to 69% off", ...estimate.history.by_usual_depth["50-69%"] },
+  { label: "70% off or more", ...estimate.history.by_usual_depth["70%+"] },
 ];
 const BIGGEST = [...results.per_game].sort((a, b) => b.reviews_per_month - a.reviews_per_month).slice(0, 10);
 
 export default function Backtest() {
   return (
     <article className="container prose">
-      <h1>We back-tested our Steam discount advice on {results.games} indie games</h1>
+      <h1>How deep should a Steam discount go? What {results.games} indie games show</h1>
       <p className="lede">
-        It roughly broke even. Our best estimate is a {change(estimate.live.median_revenue_change)} change in revenue for
-        the typical game, which is too small to tell apart from zero. The gains we did find were among games that
-        routinely cut 70% or more.
+        Days at under 55% off brought in more estimated revenue than days at over 70% off. We also tested our own advice
+        on the same games. It roughly broke even: {change(estimate.history.median_revenue_change)} for the typical game,
+        and below zero under less favorable assumptions.
       </p>
 
       <h2>What we compared</h2>
@@ -37,46 +40,13 @@ export default function Backtest() {
         what was known on each day. Then we compared its discounts with the ones each developer ran.
       </p>
       <p>
-        We drew 600 games at random from the price data, then kept every paid indie game
-        that had been out for at least three months and was getting 10 or more reviews a month. That left {results.games}.
+        WhenToCut asks developers how many discounts they have run and when the last one ended, because Steam doesn&apos;t
+        publish it. We tested it both ways: with that form filled in, as if each game had followed our advice since
+        launch, and with it left blank. Unless we say otherwise, results are for the filled-in version.
       </p>
-
-      <h2>What developers did</h2>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">May 2019 to July 2020</th>
-            <th scope="col">Developers</th>
-            <th scope="col">WhenToCut</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Seasonal sales joined, out of 5</td>
-            <td>{(facts.seasonal_sales_joined * 5).toFixed(1)}</td>
-            <td>5</td>
-          </tr>
-          <tr>
-            <td>Discounts outside seasonal sales, per game</td>
-            <td>{facts.off_season_discounts_per_game.toFixed(1)}</td>
-            <td>0</td>
-          </tr>
-          <tr>
-            <td>Typical seasonal discount</td>
-            <td>{pct(facts.median_seasonal_depth_actual)}</td>
-            <td>{pct(facts.median_seasonal_depth_live)}</td>
-          </tr>
-          <tr>
-            <td>Share of days on sale</td>
-            <td>{pct(facts.days_discounted_actual)}</td>
-            <td>{pct(facts.days_discounted_live)}</td>
-          </tr>
-        </tbody>
-      </table>
       <p>
-        On timing, most developers already did what we would have said: {pct(facts.joined_all_five)} joined all five
-        seasonal sales. The disagreement is about depth. {pct(facts.actual_deeper_than_live)} of those that joined a sale
-        cut deeper than our 20%.
+        We drew 600 games at random from the price data, then kept every paid indie game that had been out for at least
+        three months and was getting 10 or more reviews a month. That left {results.games}.
       </p>
 
       <h2>Where deep cuts stop paying</h2>
@@ -105,8 +75,57 @@ export default function Backtest() {
         <p className="muted">The vertical line marks 100, a normal full-price day.</p>
       </div>
       <p>
-        Discounts under 55% brought in more than a full-price day. Past 70%, the extra copies no longer clearly made up for
-        the lower price. The ranges for the two shallower groups overlap, so this doesn&apos;t show that 20% beats 50%.
+        Discounts under 55% brought in more than a full-price day. Past 70%, the extra copies no longer clearly made up
+        for the lower price: the estimate is below 100, though its range reaches just above it. The ranges for the two
+        shallower groups overlap, so this doesn&apos;t show that 20% beats 50%.
+      </p>
+      <p>
+        All of this assumes discount buyers leave reviews as often as other buyers. <a href="#trust">More on that below.</a>
+      </p>
+
+      <h2>What developers did, and what we would have said</h2>
+      <div className="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">May 2019 to July 2020</th>
+            <th scope="col">Developers</th>
+            <th scope="col">WhenToCut, form filled in</th>
+            <th scope="col">Form left blank</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Seasonal sales joined, out of 5</td>
+            <td>{(facts.seasonal_sales_joined * 5).toFixed(1)}</td>
+            <td>5</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <td>Discounts outside seasonal sales, per game</td>
+            <td>{facts.off_season_discounts_per_game.toFixed(1)}</td>
+            <td>0</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Typical seasonal discount</td>
+            <td>{pct(facts.median_seasonal_depth_actual)}</td>
+            <td>{pct(facts.median_seasonal_depth_history)}</td>
+            <td>{pct(facts.median_seasonal_depth_live)}</td>
+          </tr>
+          <tr>
+            <td>Share of days on sale</td>
+            <td>{pct(facts.days_discounted_actual)}</td>
+            <td>{pct(facts.days_discounted_history)}</td>
+            <td>{pct(facts.days_discounted_live)}</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <p>
+        On timing, most developers already did what we would have said: {pct(facts.joined_all_five)} joined all five
+        seasonal sales. The bigger difference is depth.
+        {" "}{pct(facts.actual_deeper_than_history)} of those that joined a sale usually cut deeper than we would have suggested.
       </p>
 
       <h2>Who would have gained, and who would have lost</h2>
@@ -160,7 +179,7 @@ export default function Backtest() {
               <td>{g.joined} of 5</td>
               <td>{g.off}</td>
               <td>{g.depth === null ? "None" : pct(g.depth)}</td>
-              <td>{change(g.live)}</td>
+              <td>{change(g.history)}</td>
             </tr>
           ))}
         </tbody>
@@ -171,7 +190,7 @@ export default function Backtest() {
         and none of these developers took part.
       </p>
 
-      <h2>How far to trust this</h2>
+      <h2 id="trust">How far to trust this</h2>
       <p>
         Steam doesn&apos;t publish sales, so we used new reviews per month as a stand-in for copies sold. That is the
         weakest part of the test. If people who buy on sale review less often than people who pay full price, we
@@ -181,12 +200,17 @@ export default function Backtest() {
         <thead>
           <tr>
             <th scope="col">If discount buyers leave reviews</th>
-            <th scope="col">Typical change from using WhenToCut</th>
+            <th scope="col">Typical change, form filled in</th>
+            <th scope="col">Form left blank</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>As often as full-price buyers</td>
+            <td>
+              {change(estimate.history.median_revenue_change)} (95% range {change(estimate.history.ci[0])} to{" "}
+              {change(estimate.history.ci[1])})
+            </td>
             <td>
               {change(estimate.live.median_revenue_change)} (95% range {change(estimate.live.ci[0])} to{" "}
               {change(estimate.live.ci[1])})
@@ -194,10 +218,12 @@ export default function Backtest() {
           </tr>
           <tr>
             <td>Half as often</td>
+            <td>{change(estimate.history.if_discount_buyers_review_half_as_often)}</td>
             <td>{change(estimate.live.if_discount_buyers_review_half_as_often)}</td>
           </tr>
           <tr>
             <td>A quarter as often</td>
+            <td>{change(estimate.history.if_discount_buyers_review_a_quarter_as_often)}</td>
             <td>{change(estimate.live.if_discount_buyers_review_a_quarter_as_often)}</td>
           </tr>
         </tbody>
@@ -216,17 +242,16 @@ export default function Backtest() {
 
       <h2>What this says about WhenToCut</h2>
       <p>
-        The live tool doesn&apos;t know a game&apos;s past discounts, so it treats every cut as the first and suggests 20%.
-        Its rules are meant to deepen cuts over time, up to 50%. We tested that version too, as if each game had followed
-        it since launch: the typical change was {change(estimate.history.median_revenue_change)}, and it also turned
-        negative when discount buyers review half as often.
+        This doesn&apos;t show that WhenToCut raises revenue. Filling in your past discounts moves its suggestion from 20%
+        to as much as 50%, which did slightly better here, but the two ranges overlap. What it still lacks is advice on
+        discounts between seasonal sales.
       </p>
-      <p>Two things need work: using a game&apos;s discount history, and advising on discounts between seasonal sales.</p>
+      <p>The test doesn&apos;t cover the rivals check, because we have no record of which rivals were on sale.</p>
 
       <h2>What to take from it</h2>
       <ul>
         <li>Join the seasonal sales. Most popular indie games already do.</li>
-        <li>Question any cut past 70%. That is where the estimated revenue fell away.</li>
+        <li>Question any cut past 70%. That is where the estimate fell below a full-price day.</li>
         <li>Don&apos;t write off discounts between seasonal sales.</li>
       </ul>
       <p>

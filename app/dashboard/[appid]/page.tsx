@@ -4,6 +4,7 @@ import { buildSnapshot } from "@/lib/steam/aggregate";
 import { getPartnerStatsForApp } from "@/lib/steam/partnerData";
 import { PartnerStats } from "@/lib/steam/partnerClient";
 import { inputFromSnapshot } from "@/lib/recommendation/fromSnapshot";
+import { parsePastDiscounts } from "@/lib/recommendation/pastDiscounts";
 import { recommend } from "@/lib/recommendation/engine";
 import { Recommendation } from "@/lib/recommendation/types";
 import { GameSnapshot } from "@/lib/steam/types";
@@ -11,8 +12,10 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
 import { trackGame, untrackGame } from "@/app/account/actions";
 import RecommendationCard from "@/app/components/RecommendationCard";
+import PastDiscountsForm from "@/app/components/PastDiscountsForm";
 import AnalyzeForm from "@/app/components/AnalyzeForm";
 import { fetchGameCore } from "@/lib/steam/storeClient";
+import { definingTags } from "@/lib/steam/rivalSearch";
 import { formatDate, formatPrice } from "@/lib/format";
 import { EXAMPLES, pageMetadata } from "@/lib/site";
 
@@ -54,10 +57,11 @@ export default async function Dashboard({
   searchParams,
 }: {
   params: Promise<{ appid: string }>;
-  searchParams: Promise<{ limit?: string }>;
+  searchParams: Promise<{ limit?: string; past?: string; ended?: string }>;
 }) {
   const { appid: raw } = await params;
-  const { limit } = await searchParams;
+  const { limit, past: pastRaw, ended } = await searchParams;
+  const past = parsePastDiscounts(pastRaw, ended);
   const appid = Number(raw);
 
   if (!Number.isInteger(appid) || appid <= 0) {
@@ -76,7 +80,7 @@ export default async function Dashboard({
     snapshot = await buildSnapshot(appid);
     if (snapshot) {
       partner = await getPartnerStatsForApp(appid, userId);
-      rec = recommend(inputFromSnapshot(snapshot, partner));
+      rec = recommend(inputFromSnapshot(snapshot, partner, past));
     }
   } catch (e) {
     console.error(`Dashboard ${appid} failed to load`, e);
@@ -153,6 +157,8 @@ export default async function Dashboard({
         />
       )}
 
+      {!noAdvice && core.currentDiscountPct === 0 && <PastDiscountsForm past={past} />}
+
       {/* Current state */}
       <section className="panel">
         <h2>Current state</h2>
@@ -210,7 +216,10 @@ export default async function Dashboard({
 
       {/* Rivals */}
       <section className="panel">
-        <h2>{stats.topTags[0] ? `Rivals tagged ${stats.topTags[0]}` : "Rivals"}</h2>
+        <h2>Closest rivals</h2>
+        {rivals.length > 0 && stats.topTags.length > 0 && (
+          <p className="muted">Matched on Steam tags: {definingTags(stats.topTags).slice(0, 3).join(", ")}</p>
+        )}
         {rivals.length === 0 ? (
           <p className="muted">No rivals found.</p>
         ) : (

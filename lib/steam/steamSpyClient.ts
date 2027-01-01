@@ -34,7 +34,7 @@ function topTagsOf(app: SteamSpyApp): string[] {
   if (!tags || Array.isArray(tags)) return [];
   return Object.entries(tags as Record<string, number>)
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 8)
+    .slice(0, 20)
     .map(([name]) => name);
 }
 
@@ -51,24 +51,4 @@ export async function fetchMarketStats(appid: number): Promise<GameMarketStats> 
       averageCcu: app.ccu ?? null,
     };
   });
-}
-
-/**
- * Find candidate rival appids that share a tag, using SteamSpy's tag query.
- * Returns up to `limit` appids excluding the source game.
- */
-export async function fetchRivalAppids(
-  tag: string,
-  excludeAppid: number,
-  limit = 8,
-): Promise<number[]> {
-  return cached(`steamspy:tag:${tag}`, TTL_MS, async () => {
-    const apps = await steamSpyGet<Record<string, SteamSpyApp>>({
-      request: "tag",
-      tag,
-    });
-    return Object.values(apps)
-      .map((a) => a.appid)
-      .filter((id) => id && id !== excludeAppid);
-  }).then((ids) => ids.slice(0, limit));
 }
