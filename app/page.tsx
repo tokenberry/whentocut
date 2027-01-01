@@ -112,11 +112,11 @@ export default function Home() {
           </div>
           <div>
             <dt>Your rivals</dt>
-            <dd>It finds games that share your top tag and checks how many are discounted today.</dd>
+            <dd>It finds games that share your main tags and checks how many are discounted today.</dd>
           </div>
           <div>
             <dt>Discount depth</dt>
-            <dd>It starts at 20%, the lowest cut that triggers Steam&apos;s wishlist emails.</dd>
+            <dd>It starts at 20%, the lowest cut that triggers Steam&apos;s wishlist emails, and goes deeper with each past discount.</dd>
           </div>
         </dl>
         <p>

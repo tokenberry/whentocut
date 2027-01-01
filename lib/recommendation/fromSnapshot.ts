@@ -5,26 +5,23 @@ import { RecommendationInput } from "./types";
 
 /**
  * Map a public GameSnapshot (+ optional private partner stats) into engine input.
- *
- * MVP limitation: fields that need historical tracking — lastDiscountEndedAt,
- * lastPriceIncreaseAt, playerTrend, priorDiscountCount — require stored snapshots
- * (Phase 4 persistence). Until then they default to "unknown/clear" so the engine
- * runs on current state. Once snapshots are persisted, fill these from history.
+ * Past discounts come from snap.history and are unknown (null) when it is. playerTrend needs
+ * stored snapshots, which do not exist yet.
  */
 export function inputFromSnapshot(
   snap: GameSnapshot,
   partner: PartnerStats | null,
   now: Date = new Date(),
 ): RecommendationInput {
-  const { core } = snap;
+  const { core, history } = snap;
   return {
     currentPriceCents: core.currentPriceCents ?? 0,
     basePriceCents: core.basePriceCents ?? 0,
     currentDiscountPct: core.currentDiscountPct,
     releaseDate: core.releaseDate ?? now.toISOString().slice(0, 10),
-    lastDiscountEndedAt: null,
-    lastPriceIncreaseAt: null,
-    priorDiscountCount: 0,
+    lastDiscountEndedAt: history?.lastDiscountEndedAt ?? null,
+    lastPriceIncreaseAt: history?.lastPriceIncreaseAt ?? null,
+    priorDiscountCount: history?.discountCount ?? null,
     playerTrend: null,
     rivalsOnSaleFraction: rivalsOnSaleFraction(snap.rivals),
     wishlistCount: partner?.wishlistCount ?? null,

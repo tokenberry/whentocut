@@ -13,6 +13,7 @@ import { trackGame, untrackGame } from "@/app/account/actions";
 import RecommendationCard from "@/app/components/RecommendationCard";
 import AnalyzeForm from "@/app/components/AnalyzeForm";
 import { fetchGameCore } from "@/lib/steam/storeClient";
+import { definingTags } from "@/lib/steam/rivalSearch";
 import { formatDate, formatPrice } from "@/lib/format";
 import { EXAMPLES, pageMetadata } from "@/lib/site";
 
@@ -96,7 +97,7 @@ export default async function Dashboard({
       )
     : false;
 
-  const { core, stats, rivals } = snapshot;
+  const { core, history, stats, rivals } = snapshot;
   const noAdvice = noAdviceReason(snapshot);
 
   return (
@@ -166,6 +167,11 @@ export default async function Dashboard({
             label="Live discount"
             value={core.currentDiscountPct > 0 ? `${core.currentDiscountPct}%` : "None"}
           />
+          <Stat label="Discounts so far" value={history ? String(history.discountCount) : "Unknown"} />
+          {history && history.discountCount > 0 && <Stat label="Deepest so far" value={`${history.deepestPct}%`} />}
+          {history?.lastDiscountEndedAt && core.currentDiscountPct === 0 && (
+            <Stat label="Last one ended" value={formatDate(history.lastDiscountEndedAt.slice(0, 10))} />
+          )}
           <Stat label="Released" value={core.releaseDate ? formatDate(core.releaseDate) : "—"} />
           <Stat
             label="Players now"
@@ -181,6 +187,11 @@ export default async function Dashboard({
             }
           />
         </div>
+        {history && (
+          <p className="muted" style={{ fontSize: 13, marginTop: 12 }}>
+            Past discounts are US prices from <a href="https://isthereanydeal.com">IsThereAnyDeal</a>.
+          </p>
+        )}
       </section>
 
       {/* Private partner data (only when a Steamworks key is configured) */}
@@ -210,7 +221,10 @@ export default async function Dashboard({
 
       {/* Rivals */}
       <section className="panel">
-        <h2>{stats.topTags[0] ? `Rivals tagged ${stats.topTags[0]}` : "Rivals"}</h2>
+        <h2>Closest rivals</h2>
+        {rivals.length > 0 && stats.topTags.length > 0 && (
+          <p className="muted">Matched on Steam tags: {definingTags(stats.topTags).slice(0, 3).join(", ")}</p>
+        )}
         {rivals.length === 0 ? (
           <p className="muted">No rivals found.</p>
         ) : (

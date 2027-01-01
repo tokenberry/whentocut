@@ -41,6 +41,27 @@ describe("recommend — hard Steam constraints", () => {
     expect(rec.reasons.join(" ")).toMatch(/cooldown/i);
   });
 
+  it("still joins a seasonal sale during the discount cooldown, live or imminent", () => {
+    // Autumn Sale ended 2026-12-01; the Winter Sale runs 2026-12-18 to 2027-01-05.
+    for (const now of ["2026-12-10", "2026-12-20"]) {
+      const rec = recommend(
+        baseInput({ lastDiscountEndedAt: "2026-12-01", priorDiscountCount: 2, now: new Date(`${now}T00:00:00Z`) }),
+        SALES,
+      );
+      expect(rec.action).toBe("discount_now");
+      expect(rec.suggestedDiscountPct).toBe(33);
+      expect(rec.reasons.join(" ")).toMatch(/exempt/);
+    }
+  });
+
+  it("does not exempt a seasonal sale from the price-increase lockout", () => {
+    const rec = recommend(
+      baseInput({ lastPriceIncreaseAt: "2026-12-10", now: new Date("2026-12-20T00:00:00Z") }),
+      SALES,
+    );
+    expect(rec.action).toBe("blocked");
+  });
+
   it("blocks during the 30-day post-price-increase lockout", () => {
     const rec = recommend(
       baseInput({
@@ -108,6 +129,14 @@ describe("recommend — depth escalation", () => {
     expect(recommend(baseInput({ now, priorDiscountCount: 1 }), SALES).suggestedDiscountPct).toBe(25);
     expect(recommend(baseInput({ now, priorDiscountCount: 2 }), SALES).suggestedDiscountPct).toBe(33);
     expect(recommend(baseInput({ now, priorDiscountCount: 9 }), SALES).suggestedDiscountPct).toBe(50); // clamped
+  });
+});
+
+describe("recommend — unknown history", () => {
+  it("says so instead of calling it a first discount", () => {
+    const rec = recommend(baseInput({ now: new Date("2026-06-26T00:00:00Z"), priorDiscountCount: null }), SALES);
+    expect(rec.suggestedDiscountPct).toBe(20);
+    expect(rec.reasons.join(" ")).toMatch(/couldn't check past discounts/);
   });
 });
 

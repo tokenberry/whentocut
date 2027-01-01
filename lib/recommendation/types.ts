@@ -19,8 +19,8 @@ export interface RecommendationInput {
   lastDiscountEndedAt: string | null;
   /** When the base price was last INCREASED (ISO), or null. Triggers a 30-day lockout. */
   lastPriceIncreaseAt: string | null;
-  /** Number of prior discounts run — drives depth escalation. */
-  priorDiscountCount: number;
+  /** Number of prior discounts run, or null if unknown. Drives depth escalation. */
+  priorDiscountCount: number | null;
   /** Recent player-count trend as a fraction, e.g. -0.30 = down 30% vs the prior window. */
   playerTrend: number | null;
   /** Fraction of tracked rivals currently on sale (0..1), or null if unknown. */

@@ -35,8 +35,19 @@ export interface Rival extends GameCore {
   onSale: boolean;
 }
 
+/** What a game's past Steam prices say about its discounts (US store). */
+export interface PriceHistory {
+  /** Separate discounts run so far, including one running now. */
+  discountCount: number;
+  deepestPct: number;
+  lastDiscountEndedAt: string | null; // ISO
+  lastPriceIncreaseAt: string | null; // ISO
+}
+
 export interface GameSnapshot {
   core: GameCore;
+  /** Null when past prices aren't known. */
+  history: PriceHistory | null;
   stats: GameMarketStats;
   rivals: Rival[];
   capturedAt: string; // ISO
