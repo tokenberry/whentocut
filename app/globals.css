@@ -528,3 +528,60 @@ th {
     padding: 20px 16px;
   }
 }
+
+.table-scroll {
+  overflow-x: auto;
+}
+.table-scroll table {
+  min-width: 480px;
+}
+
+/* Back-test chart: estimate and range per discount depth */
+.depth-chart {
+  margin: 20px 0;
+}
+.depth-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 130px;
+  gap: 14px;
+  align-items: center;
+  padding: 9px 0;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.depth-plot {
+  position: relative;
+  height: 24px;
+}
+.depth-plot i {
+  position: absolute;
+}
+.depth-base {
+  top: -9px;
+  bottom: -9px;
+  width: 1px;
+  background: var(--muted);
+}
+.depth-range {
+  top: 11px;
+  height: 2px;
+  background: var(--cut);
+}
+.depth-dot {
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--cut);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+@media (max-width: 720px) {
+  .depth-row {
+    grid-template-columns: 1fr auto;
+  }
+  .depth-plot {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
