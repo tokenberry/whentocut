@@ -24,6 +24,7 @@ interface AppDetailsData {
   price_overview?: AppDetailsPrice;
   release_date?: { coming_soon: boolean; date: string };
   header_image?: string;
+  packages?: number[];
 }
 
 interface AppDetailsResponse {
@@ -61,6 +62,7 @@ export async function fetchGameCore(
       isFree: d.is_free,
       genres: (d.genres ?? []).map((g) => g.description),
       headerImage: d.header_image ?? null,
+      packageIds: d.packages ?? [],
     };
   });
 }

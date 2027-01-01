@@ -3,11 +3,13 @@
  *
  * The publisher/financial key is passed as ?key= and is highly sensitive:
  *   - server-side only (this module must never be imported by a client component)
- *   - never logged, never echoed to the browser, never placed in a cache key
+ *   - never logged, never echoed to the browser; cache keys hold only a one-way hash of it
  *   - redacted from any error message (see redactKey)
  */
 
 const PARTNER_HOST = "https://partner.steam-api.com";
+/** A key locked to other IP addresses can hang rather than fail, so never wait forever. */
+const TIMEOUT_MS = 15_000;
 
 export class PartnerApiError extends Error {
   constructor(
@@ -20,13 +22,13 @@ export class PartnerApiError extends Error {
   }
 }
 
-/** 401/403 — bad key or missing "Sales Data" permission. */
+/** 401/403 — bad key, or a key type that cannot read sales data. */
 export class PartnerAuthError extends PartnerApiError {
   constructor(status: number, endpoint: string) {
     super(
       status,
       endpoint,
-      `Steamworks partner API rejected the key (HTTP ${status}). Check the key and that it has the "Sales Data" permission.`,
+      `Steam rejected this key (HTTP ${status}). Check that you copied all of it and that it comes from a Financial API Group.`,
     );
     this.name = "PartnerAuthError";
   }
@@ -54,7 +56,11 @@ export async function partnerGet<T>(
 
   let res: Response;
   try {
-    res = await fetch(url, { headers: { Accept: "application/json" } });
+    res = await fetch(url, {
+      headers: { Accept: "application/json" },
+      cache: "no-store", // private data, and the URL holds the key
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
   } catch (e) {
     // Never let a network error leak the URL (which contains the key).
     throw new PartnerApiError(0, path, redactKey(`Network error calling ${path}: ${e}`, key));
@@ -65,7 +71,11 @@ export async function partnerGet<T>(
   if (!res.ok) {
     throw new PartnerApiError(res.status, path, `Partner API ${path} -> HTTP ${res.status}`);
   }
-  return (await res.json()) as T;
+  try {
+    return (await res.json()) as T;
+  } catch {
+    throw new PartnerApiError(res.status, path, `Partner API ${path} returned an unreadable response`);
+  }
 }
 
 /** Map over items with bounded concurrency, preserving input order. */

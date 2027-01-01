@@ -28,7 +28,7 @@ git checkout "$BRANCH"
 
 if [ ! -f .env ]; then
   cp .env.example .env
-  echo "==> Created .env from template — EDIT IT before first deploy (DATABASE_URL, STEAMWORKS_PARTNER_KEY, etc.)"
+  echo "==> Created .env from template — EDIT IT before first deploy (DATABASE_URL, etc.)"
 fi
 
 echo "==> Enabling PM2 on boot"
@@ -37,7 +37,7 @@ pm2 startup systemd -u "$(whoami)" --hp "$HOME" || true
 cat <<'EOF'
 
 ==> Provision complete. Next steps:
-  1. Edit /opt/whentocut/.env  (DATABASE_URL, STEAMWORKS_PARTNER_KEY, CRON_SECRET, ...)
+  1. Edit /opt/whentocut/.env  (DATABASE_URL, CRON_SECRET, ...)
   2. Create the Postgres DB/user (see DEPLOY.md), then run:  ./scripts/deploy.sh <branch>
   3. Add GitHub repo secrets (DROPLET_HOST, DROPLET_USER, DROPLET_SSH_KEY) — see DEPLOY.md
   4. Configure Nginx + TLS (see DEPLOY.md)

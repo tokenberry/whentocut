@@ -29,12 +29,15 @@ export async function GET(
       );
     }
 
-    // Partner stats are optional — the signed-in user's key, or the env fallback.
+    // Partner stats are optional — only ever the signed-in user's own key.
     const session = await auth();
     const partner = await getPartnerStatsForApp(appid, session?.user?.id ?? null);
 
     const recommendation = recommend(inputFromSnapshot(snapshot, partner));
-    return NextResponse.json({ snapshot, recommendation, partner });
+    return NextResponse.json(
+      { snapshot, recommendation, partner },
+      { headers: { "Cache-Control": "private, no-store" } },
+    );
   } catch (err) {
     return NextResponse.json(
       { error: "Failed to compute recommendation", detail: String(err) },

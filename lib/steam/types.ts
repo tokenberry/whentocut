@@ -14,6 +14,8 @@ export interface GameCore {
   isFree: boolean;
   genres: string[];
   headerImage: string | null;
+  /** Store packages that sell this app. */
+  packageIds: number[];
 }
 
 export interface GameMarketStats {

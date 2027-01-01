@@ -23,7 +23,7 @@ Resend (email). Pure heuristic engine in `lib/recommendation`; Steam data in `li
    (30-day cooldown, post-price-increase lockout, depth escalation, seasonal-sale alignment,
    value-erosion guardrail) with human-readable reasons. Landing + `/dashboard/[appid]`.
 2. **Live Steamworks partner API** (`lib/steam/partnerClient.ts`) — trailing-30d net
-   revenue/units + wishlist adds; per-user key or env fallback.
+   revenue/units + wishlist adds; per-user key only.
 3. **Accounts** — Auth.js Google OAuth + email magic-link, DB sessions; `/account`; per-user
    tracked games (Free = 1, Pro = unlimited); per-user Steam key encrypted AES-256-GCM
    (`lib/crypto.ts`).

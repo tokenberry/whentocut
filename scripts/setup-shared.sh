@@ -65,7 +65,6 @@ if [ ! -f .env ]; then
     echo "PORT=${PORT}" >> .env
   fi
   echo "==> Created .env with PORT=${PORT}. No database required to run."
-  echo "    Add STEAMWORKS_PARTNER_KEY later to unlock your private sales/wishlist data."
 fi
 
 echo "==> Installing + building"
