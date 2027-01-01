@@ -109,6 +109,69 @@ model Snapshot {
   @@index([appid, capturedAt])
 }
 
+// ---- Daily market history ------------------------------------------------------
+// Public Steam data only, shared by everyone. Never store a developer's own sales, wishlist or
+// revenue figures here, or anything computed from them. See lib/recorder.
+
+/// Why a game is recorded. Order matters: followers are read in this order.
+enum RecordedAs {
+  TRACKED
+  TRACKED_RIVAL
+  STARTER
+  STARTER_RIVAL
+}
+
+/// A game in the daily history. Rows stay after users stop tracking, so the history has no gaps.
+model RecordedGame {
+  appid            Int        @id
+  name             String?
+  recordedAs       RecordedAs
+  addedAt          DateTime   @default(now())
+  /// Closest rivals, best match first. Filled for TRACKED and STARTER games.
+  rivalAppids      Int[]      @default([])
+  rivalsSearchedAt DateTime?
+}
+
+/// One game's public figures on one UTC day, in US dollars.
+model DailyRecord {
+  appid             Int
+  day               DateTime  @db.Date
+  capturedAt        DateTime  @default(now())
+  priceCents        Int?
+  basePriceCents    Int?
+  discountPct       Int       @default(0)
+  discountEndsAt    DateTime?
+  isFree            Boolean   @default(false)
+  releaseDate       DateTime? @db.Date
+  reviewCount       Int?
+  reviewPositivePct Int?
+  /// Null when Steam didn't give a count that day.
+  followers         Int?
+
+  @@id([appid, day])
+  @@index([day])
+}
+
+/// What the tool advised for a game on one UTC day, from public data alone.
+model AdviceRecord {
+  appid                Int
+  day                  DateTime  @db.Date
+  /// ADVICE_VERSION in lib/recommendation/version.ts
+  adviceVersion        Int
+  appVersion           String
+  action               String
+  suggestedDiscountPct Int?
+  windowLabel          String?
+  windowStart          DateTime? @db.Date
+  windowEnd            DateTime? @db.Date
+  actByDate            DateTime? @db.Date
+  rivalsOnSaleFraction Float?
+  rivalAppids          Int[]
+
+  @@id([appid, day])
+  @@index([day])
+}
+
 /// A user's Steamworks partner Web API key — encrypted at rest, server-side only.
 model PartnerCredential {
   id           String   @id @default(cuid())
