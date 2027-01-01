@@ -11,6 +11,7 @@ import { GameSnapshot } from "@/lib/steam/types";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
 import { trackGame, untrackGame } from "@/app/account/actions";
+import { proOnSale } from "@/lib/plan";
 import RecommendationCard from "@/app/components/RecommendationCard";
 import PastDiscountsForm from "@/app/components/PastDiscountsForm";
 import AnalyzeForm from "@/app/components/AnalyzeForm";
@@ -135,7 +136,16 @@ export default async function Dashboard({
         )}
         {limit === "1" && (
           <p className="error" style={{ marginTop: 8 }}>
-            Free plan tracks 1 game. <Link href="/account">Upgrade to Pro</Link> to track more.
+            {proOnSale() ? (
+              <>
+                The free plan tracks 1 game. <Link href="/account">Upgrade to Pro</Link> to track more.
+              </>
+            ) : (
+              <>
+                The free plan tracks 1 game. To track this one, stop tracking the other on{" "}
+                <Link href="/account">your account</Link>. Unlimited tracking is coming soon with Pro.
+              </>
+            )}
           </p>
         )}
       </div>
