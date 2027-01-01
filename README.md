@@ -23,6 +23,9 @@ reasons spelled out.
    from `partner.steam-api.com` (`IPartnerFinancialsService`). The key
    comes from a Financial API Group, is visible to no other user, is used **server-side only**, and is never logged or sent to
    the browser. `POST /api/connect { webApiKey }` validates and stores a key. Without a key, the app runs on public data alone.
+   `/dashboard/[appid]/sales` is the **past sales report card**: wishlist conversion, net wishlist change and revenue per
+   day for each past discount (`lib/saleReport/`). It reads Steam's sales and wishlist CSVs in the browser, so they are never
+   uploaded, or the same history through the user's own key. It reports figures only and does not change the advice.
 3. **Recommendation engine** (`lib/recommendation/engine.ts`): a pure, unit-tested
    function that enforces Steam's hard rules first, then applies best practice — ease in,
    deepen depth over time, align to seasonal sales — with a value-erosion guardrail.
