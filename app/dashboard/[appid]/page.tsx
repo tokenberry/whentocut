@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { buildSnapshot } from "@/lib/steam/aggregate";
 import { getPartnerStatsForApp } from "@/lib/steam/partnerData";
@@ -9,20 +10,43 @@ import { GameSnapshot } from "@/lib/steam/types";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
 import { trackGame, untrackGame } from "@/app/account/actions";
+import RecommendationCard from "@/app/components/RecommendationCard";
+import AnalyzeForm from "@/app/components/AnalyzeForm";
+import { fetchGameCore } from "@/lib/steam/storeClient";
+import { formatDate, formatPrice } from "@/lib/format";
+import { EXAMPLES, pageMetadata } from "@/lib/site";
 
 export const dynamic = "force-dynamic"; // always reflect live Steam data
 
-const ACTION_LABEL: Record<Recommendation["action"], string> = {
-  discount_now: "Discount now",
-  schedule_for_sale: "Schedule for next sale",
-  hold: "Hold full price",
-  blocked: "Discount blocked",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ appid: string }>;
+}): Promise<Metadata> {
+  const appid = Number((await params).appid);
+  const example = EXAMPLES.find((e) => e.appid === appid);
+  const core =
+    Number.isInteger(appid) && appid > 0 ? await fetchGameCore(appid).catch(() => null) : null;
+  // An example page stays indexable when Steam is briefly down, or it could drop out of search.
+  const name = core?.name ?? example?.name;
+  if (!name) return { title: "Game not found", robots: { index: false } };
+  return {
+    ...pageMetadata(
+      `/dashboard/${appid}`,
+      `${name}: discount advice and rival prices`,
+      `Should ${name} be discounted on Steam right now? See the suggested timing and depth, current price, player numbers and rival discounts.`,
+    ),
+    ...(example ? {} : { robots: { index: false, follow: false } }),
+  };
+}
 
-function price(cents: number | null, currency: string | null): string {
-  if (cents === null) return "—";
-  if (cents === 0) return "Free";
-  return `${currency ?? "$"}${(cents / 100).toFixed(2)}`;
+/** Why there is no discount advice to give, or null when there is. */
+function noAdviceReason({ core }: GameSnapshot): string | null {
+  if (core.isFree) return "This game is free to play, so there is no price to discount.";
+  if (core.releaseDate === null)
+    return "Steam doesn't list a release date for this game yet. Advice starts once it's out.";
+  if (core.currentPriceCents === null) return "Steam doesn't list a price for this game in the US store.";
+  return null;
 }
 
 export default async function Dashboard({
@@ -37,7 +61,7 @@ export default async function Dashboard({
   const appid = Number(raw);
 
   if (!Number.isInteger(appid) || appid <= 0) {
-    return <Shell><p className="error">Invalid appID.</p></Shell>;
+    return <Problem title="That isn't a Steam app ID" />;
   }
 
   const session = await auth();
@@ -46,7 +70,7 @@ export default async function Dashboard({
   let snapshot: GameSnapshot | null = null;
   let rec: Recommendation | null = null;
   let partner: PartnerStats | null = null;
-  let error: string | null = null;
+  let error = false;
 
   try {
     snapshot = await buildSnapshot(appid);
@@ -55,12 +79,14 @@ export default async function Dashboard({
       rec = recommend(inputFromSnapshot(snapshot, partner));
     }
   } catch (e) {
-    error = String(e);
+    console.error(`Dashboard ${appid} failed to load`, e);
+    error = true;
   }
 
-  if (error) return <Shell><p className="error">Failed to load: {error}</p></Shell>;
+  if (error)
+    return <Problem title="Steam's data didn't load" detail="Steam may be busy. Wait a minute, then reload this page." />;
   if (!snapshot || !rec)
-    return <Shell><p className="error">No Steam app found for appid {appid}.</p></Shell>;
+    return <Problem title={`No Steam game has app ID ${appid}`} detail="Check the number in your store page link." />;
 
   const isTracked = userId
     ? Boolean(
@@ -71,31 +97,36 @@ export default async function Dashboard({
     : false;
 
   const { core, stats, rivals } = snapshot;
+  const noAdvice = noAdviceReason(snapshot);
 
   return (
     <Shell>
-      <h1 style={{ marginBottom: 2 }}>{core.name}</h1>
-      <p className="muted">
-        appID {core.appid} ·{" "}
-        <a href={`https://store.steampowered.com/app/${core.appid}`} target="_blank" rel="noreferrer">
-          Steam store ↗
-        </a>{" "}
-        · {core.genres.join(", ") || "—"}
-      </p>
-
+      <div className="game-head">
+        {core.headerImage && (
+          // eslint-disable-next-line @next/next/no-img-element -- already sized by Steam's CDN
+          <img src={core.headerImage} alt="" width={460} height={215} />
+        )}
+        <div>
+          <h1>{core.name}</h1>
+          <p className="muted">
+            {core.genres.length > 0 && <>{core.genres.join(", ")} · </>}
+            <a href={`https://store.steampowered.com/app/${core.appid}`} target="_blank" rel="noreferrer">
+              View on Steam
+            </a>
+          </p>
       {/* Track control */}
-      <div style={{ margin: "12px 0" }}>
+      <div className="track">
         {!userId ? (
           <Link href="/signin" className="link-btn">
-            Sign in to track &amp; get alerts
+            Sign in to track this game
           </Link>
         ) : isTracked ? (
           <form action={untrackGame.bind(null, core.appid)}>
-            <button className="link-btn" type="submit">✓ Tracking — untrack</button>
+            <button className="link-btn" type="submit">Stop tracking</button>
           </form>
         ) : (
           <form action={trackGame.bind(null, core.appid, core.name)}>
-            <button type="submit">＋ Track this game</button>
+            <button type="submit">Track this game</button>
           </form>
         )}
         {limit === "1" && (
@@ -105,45 +136,37 @@ export default async function Dashboard({
         )}
       </div>
 
-      {/* Recommendation */}
-      <div className="panel">
-        <span className={`badge ${rec.action}`}>{ACTION_LABEL[rec.action]}</span>
-        <div className="rec-headline">
-          {rec.suggestedDiscountPct !== null
-            ? `Suggested discount: ${rec.suggestedDiscountPct}%`
-            : "No discount right now"}
         </div>
-        <p className="muted" style={{ margin: 0 }}>
-          {rec.window ? `Target window: ${rec.window.label} (${rec.window.start} → ${rec.window.end})` : "No target window"}
-          {rec.actByDate ? ` · Act by ${rec.actByDate}` : ""}
-          {` · Confidence ${(rec.confidence * 100).toFixed(0)}%`}
-        </p>
-        <ul className="reasons">
-          {rec.reasons.map((r, i) => (
-            <li key={i}>{r}</li>
-          ))}
-        </ul>
       </div>
 
+      {noAdvice ? (
+        <section className="rec">
+          <h2 className="rec-action">No advice for this one</h2>
+          <p>{noAdvice}</p>
+        </section>
+      ) : (
+        <RecommendationCard rec={rec} basePriceCents={core.basePriceCents} currency={core.currency} />
+      )}
+
       {/* Current state */}
-      <div className="panel">
+      <section className="panel">
         <h2>Current state</h2>
         <div className="stat-grid">
-          <Stat label="Price" value={price(core.currentPriceCents, core.currency)} />
+          <Stat label="Price" value={formatPrice(core.currentPriceCents, core.currency)} />
           <Stat
             label="Base price"
-            value={price(core.basePriceCents, core.currency)}
+            value={formatPrice(core.basePriceCents, core.currency)}
           />
           <Stat
             label="Live discount"
             value={core.currentDiscountPct > 0 ? `${core.currentDiscountPct}%` : "None"}
           />
-          <Stat label="Released" value={core.releaseDate ?? "—"} />
+          <Stat label="Released" value={core.releaseDate ? formatDate(core.releaseDate) : "—"} />
           <Stat
             label="Players now"
             value={stats.currentPlayers !== null ? stats.currentPlayers.toLocaleString() : "—"}
           />
-          <Stat label="Est. owners" value={stats.ownersRange ?? "—"} />
+          <Stat label="Est. owners" value={stats.ownersRange?.replace(" .. ", " to ") ?? "—"} />
           <Stat
             label="Reviews (+/−)"
             value={
@@ -153,11 +176,11 @@ export default async function Dashboard({
             }
           />
         </div>
-      </div>
+      </section>
 
       {/* Private partner data (only when a Steamworks key is configured) */}
       {partner?.connected && (
-        <div className="panel">
+        <section className="panel">
           <h2>Your Steamworks data <span className="badge schedule_for_sale">connected</span></h2>
           <div className="stat-grid">
             <Stat
@@ -177,41 +200,39 @@ export default async function Dashboard({
               value={partner.wishlistAdds30d !== null ? partner.wishlistAdds30d.toLocaleString() : "—"}
             />
           </div>
-        </div>
+        </section>
       )}
 
       {/* Rivals */}
-      <div className="panel">
-        <h2>Rivals {stats.topTags[0] ? `(by tag: ${stats.topTags[0]})` : ""}</h2>
+      <section className="panel">
+        <h2>{stats.topTags[0] ? `Rivals tagged ${stats.topTags[0]}` : "Rivals"}</h2>
         {rivals.length === 0 ? (
           <p className="muted">No rivals found.</p>
         ) : (
           <table>
             <thead>
               <tr>
-                <th>Game</th>
-                <th>Price</th>
-                <th>Discount</th>
-                <th>On sale?</th>
+                <th scope="col">Game</th>
+                <th scope="col">Price</th>
+                <th scope="col">Discount</th>
               </tr>
             </thead>
             <tbody>
               {rivals.map((r) => (
                 <tr key={r.appid}>
                   <td>
-                    <a href={`/dashboard/${r.appid}`}>{r.name}</a>
+                    <Link href={`/dashboard/${r.appid}`} prefetch={false}>{r.name}</Link>
                   </td>
-                  <td>{price(r.currentPriceCents, r.currency)}</td>
-                  <td>{r.currentDiscountPct > 0 ? `${r.currentDiscountPct}%` : "—"}</td>
-                  <td className={r.onSale ? "sale-yes" : "sale-no"}>
-                    {r.onSale ? "Yes" : "No"}
+                  <td>{formatPrice(r.currentPriceCents, r.currency)}</td>
+                  <td>
+                    {r.onSale ? <span className="pct pct-sm">-{r.currentDiscountPct}%</span> : "Full price"}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         )}
-      </div>
+      </section>
 
       <p className="muted" style={{ fontSize: 13, marginTop: 16 }}>
         Apply the recommendation yourself in the{" "}
@@ -220,6 +241,16 @@ export default async function Dashboard({
         </a>
         . Steam reviews price/discount changes before they go live, so schedule with lead time.
       </p>
+    </Shell>
+  );
+}
+
+function Problem({ title, detail }: { title: string; detail?: string }) {
+  return (
+    <Shell>
+      <h1>{title}</h1>
+      {detail && <p className="lede">{detail}</p>}
+      <AnalyzeForm />
     </Shell>
   );
 }

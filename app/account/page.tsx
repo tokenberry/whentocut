@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
@@ -6,6 +7,7 @@ import { untrackGame } from "./actions";
 import { FREE_TRACK_LIMIT } from "@/lib/plan";
 import ConnectSteamForm from "./ConnectSteamForm";
 
+export const metadata: Metadata = { title: "Your account", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function Account({

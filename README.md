@@ -36,6 +36,8 @@ reasons spelled out.
 ```
 app/
   page.tsx                     landing — enter an appID
+  steam-sale-dates, steam-discount-rules   public guide pages (search entry points)
+  robots.ts, sitemap.ts        only the example dashboards are crawlable (see lib/site.ts)
   dashboard/[appid]/page.tsx   recommendation + current state + rivals
   api/games/[appid]            public aggregate snapshot
   api/recommend/[appid]        snapshot + recommendation

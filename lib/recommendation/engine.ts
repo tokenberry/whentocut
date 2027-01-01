@@ -20,6 +20,7 @@ import {
   daysUntil,
   SteamSale,
 } from "../salesCalendar";
+import { formatDate } from "../format";
 
 /**
  * The core advisor. A pure function: given a game's pricing/market state, returns a
@@ -79,7 +80,7 @@ export function recommend(
     const next = nextSeasonalSale(now, sales);
     if (next) {
       reasons.push(
-        `Plan the first discount for ${next.name} (${next.start}).`,
+        `Plan the first discount for ${next.name} (${formatDate(next.start)}).`,
       );
     }
     return {
@@ -102,7 +103,7 @@ export function recommend(
 
   if (live && live.kind === "seasonal") {
     reasons.push(
-      `${live.name} is live now (through ${live.end}) — the highest-visibility window and exempt from the 30-day cooldown.`,
+      `${live.name} is live now (through ${formatDate(live.end)}) — the highest-visibility window and exempt from the 30-day cooldown.`,
     );
     reasons.push(depthReason(input.priorDiscountCount, depth));
     pushDemandReasons(input, reasons);
@@ -119,7 +120,7 @@ export function recommend(
 
   if (next && daysToNext <= VALVE_REVIEW_LEAD_DAYS + 7) {
     reasons.push(
-      `${next.name} starts in ${daysToNext} day(s) (${next.start}) — schedule now to clear Valve review (≈${VALVE_REVIEW_LEAD_DAYS} days lead).`,
+      `${next.name} starts in ${daysToNext} day(s) (${formatDate(next.start)}) — schedule now to clear Valve review (≈${VALVE_REVIEW_LEAD_DAYS} days lead).`,
     );
     reasons.push(depthReason(input.priorDiscountCount, depth));
     pushDemandReasons(input, reasons);
@@ -142,7 +143,7 @@ export function recommend(
   if (weakDemand && next && next.kind === "seasonal") {
     pushDemandReasons(input, reasons);
     reasons.push(
-      `Best to wait for ${next.name} (${next.start}, in ${daysToNext} days) rather than burn a low-visibility off-season discount.`,
+      `Best to wait for ${next.name} (${formatDate(next.start)}, in ${daysToNext} days) rather than burn a low-visibility off-season discount.`,
     );
     reasons.push(depthReason(input.priorDiscountCount, depth));
     const rec: Recommendation = {
@@ -161,7 +162,7 @@ export function recommend(
     "No seasonal sale is imminent and demand signals are stable — hold full price to protect value.",
   );
   if (next) {
-    reasons.push(`Next opportunity: ${next.name} (${next.start}).`);
+    reasons.push(`Next opportunity: ${next.name} (${formatDate(next.start)}).`);
   }
   pushDemandReasons(input, reasons);
   return {

@@ -65,6 +65,8 @@ export default function ConnectSteamForm({ connected }: { connected: boolean }) 
       <div className="row">
         <input
           type="text"
+          aria-label="Steamworks Web API key"
+          autoComplete="off"
           placeholder="Steamworks Web API key"
           value={key}
           onChange={(e) => setKey(e.target.value)}

@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { auth, signIn } from "@/auth";
 
+export const metadata: Metadata = { title: "Sign in", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function SignIn({
@@ -32,7 +34,7 @@ export default async function SignIn({
                 Continue with Google
               </button>
             </form>
-            <div className="divider">or</div>
+            {resendEnabled && <div className="divider">or</div>}
           </>
         )}
 
@@ -47,7 +49,7 @@ export default async function SignIn({
                 await signIn("resend", { email, redirectTo: "/account" });
               }}
             >
-              <input type="email" name="email" placeholder="you@studio.com" required />
+              <input type="email" name="email" aria-label="Email address" autoComplete="email" placeholder="you@studio.com" required />
               <button type="submit" style={{ width: "100%", marginTop: 10 }}>
                 Email me a magic link
               </button>

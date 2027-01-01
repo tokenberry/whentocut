@@ -11,6 +11,8 @@ interface Entry<T> {
 }
 
 const store = new Map<string, Entry<unknown>>();
+/** Loads in progress, so concurrent callers (page + its metadata) share one request. */
+const inflight = new Map<string, Promise<unknown>>();
 
 export async function cached<T>(
   key: string,
@@ -19,9 +21,19 @@ export async function cached<T>(
 ): Promise<T> {
   const hit = store.get(key) as Entry<T> | undefined;
   if (hit && hit.expiresAt > Date.now()) return hit.value;
-  const value = await loader();
-  store.set(key, { value, expiresAt: Date.now() + ttlMs });
-  return value;
+  const pending = inflight.get(key) as Promise<T> | undefined;
+  if (pending) return pending;
+  const load = (async () => {
+    try {
+      const value = await loader();
+      store.set(key, { value, expiresAt: Date.now() + ttlMs });
+      return value;
+    } finally {
+      inflight.delete(key);
+    }
+  })();
+  inflight.set(key, load);
+  return load;
 }
 
 export function clearCache(): void {
