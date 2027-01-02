@@ -47,9 +47,10 @@ app/
 lib/
   steam/                       storeClient, steamSpyClient, webApiClient, partnerClient, aggregate
   recommendation/              types, rules, engine (+ tests), fromSnapshot
+  recorder/                    daily price, follower and advice history (+ tests)
   alerts/                      notify (+ tests)
   salesCalendar.ts             Steam seasonal/themed sale dates (maintained config)
-prisma/schema.prisma           Postgres model (TrackedGame, Snapshot, PartnerCredential, AlertSubscription)
+prisma/schema.prisma           Postgres model (TrackedGame, DailyRecord, AdviceRecord, PartnerCredential, AlertSubscription)
 ```
 
 ## Develop

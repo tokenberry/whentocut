@@ -4,6 +4,13 @@ import { findRivalAppids } from "./rivalSearch";
 import { fetchCurrentPlayers } from "./webApiClient";
 import { GameSnapshot, Rival } from "./types";
 
+export const RIVAL_CANDIDATES = 8;
+
+/** The rivals to compare with: paid, released games, best match first. */
+export function pickRivals<T extends { isFree: boolean; releaseDate: string | null }>(candidates: T[]): T[] {
+  return candidates.filter((c) => !c.isFree && c.releaseDate !== null).slice(0, 6);
+}
+
 /**
  * Assemble a full GameSnapshot from the public sources: core store data + SteamSpy
  * market stats + live players, plus rivals that share several of its tags.
@@ -32,7 +39,7 @@ export async function buildSnapshot(appid: number): Promise<GameSnapshot | null>
 async function buildRivals(appid: number, tags: string[]): Promise<Rival[]> {
   let candidateIds: number[] = [];
   try {
-    candidateIds = await findRivalAppids(tags, appid, 8);
+    candidateIds = await findRivalAppids(tags, appid, RIVAL_CANDIDATES);
   } catch (e) {
     console.error(`Rivals for ${appid} didn't load`, e);
     return [];
@@ -42,14 +49,12 @@ async function buildRivals(appid: number, tags: string[]): Promise<Rival[]> {
     candidateIds.map((id) => fetchGameCore(id).catch(() => null)),
   );
 
-  return cores
-    .filter((c): c is NonNullable<typeof c> => c !== null && !c.isFree && c.releaseDate !== null)
-    .slice(0, 6)
+  return pickRivals(cores.filter((c) => c !== null))
     .map((c) => ({ ...c, onSale: c.currentDiscountPct > 0 }));
 }
 
 /** Fraction of rivals currently on sale, or null if there are no rivals. */
-export function rivalsOnSaleFraction(rivals: Rival[]): number | null {
+export function rivalsOnSaleFraction(rivals: Pick<Rival, "onSale">[]): number | null {
   if (rivals.length === 0) return null;
   return rivals.filter((r) => r.onSale).length / rivals.length;
 }

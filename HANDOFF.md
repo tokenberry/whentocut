@@ -34,6 +34,13 @@ Resend (email). Pure heuristic engine in `lib/recommendation`; Steam data in `li
    Product "WhenToCut" $9.99/mo (id `4130c1e1-1152-4ade-a2e6-68a011778cec`). Upgrade button
    on `/account`.
 
+6. **Daily history** (`lib/recorder`): from 19:00 UTC the app records price, discount, reviews and
+   Steam followers for tracked games, their rivals and 150 starter indie games, plus the advice
+   given and its version (`ADVICE_VERSION`). It runs inside the app (`instrumentation.ts`), so it
+   needs no cron entry. Check it at `/api/recorder`; `RECORDER_OFF="true"` stops it. Public Steam
+   data only: never add a developer's own sales or wishlist figures. The starter set comes from
+   `scripts/recorder/pick_starter_games.py`, which states the rule.
+
 32 unit tests; CI green. Docs: `README.md`, `DEPLOY.md`, `SHARED-DROPLET.md`, `SAAS-SETUP.md`.
 
 ## Config state (`/opt/whentocut/.env`, gitignored)
